@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.11.4 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · 21 宇宙全超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.11.5 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · 21 宇宙全超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.4 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.5 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -2765,6 +2765,10 @@ select option{background:#040b1a;color:var(--cyan)}
   <div id="climateLevels" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:10px 14px 6px"></div>
   <div id="universeWeatherLevels" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;padding:0 14px 8px"></div>
   <div style="font-size:10px;color:#52C41A;text-align:center;padding:0 14px 8px">✅ 全宇宙每个层级 · 实时真实温度同步 · 晴 · 每层独立显示</div>
+  <div id="sunnyLockBar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;padding:0 14px 8px"></div>
+  <div style="text-align:center;padding:0 14px 8px">
+    <button onclick="forceSunnyAll()" style="padding:8px 18px;background:linear-gradient(135deg,#FAAD14,#FF7A45);border:none;border-radius:8px;color:#fff;font-size:12px;font-weight:bold;cursor:pointer">☀️ 强制晴天（全宇宙 168 层级）</button>
+  </div>
   <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 14px 12px">
     <div style="display:flex;align-items:center;gap:10px;background:rgba(250,140,22,0.12);border:1px solid rgba(250,140,22,0.45);border-radius:8px;padding:8px 14px">
       <span style="font-size:18px">🏢</span>
@@ -6672,7 +6676,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.4 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.5 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -16583,20 +16587,49 @@ function isClimateHoliday() {
 
 // ===== 天气全局锁定：锁定为晴（全宇宙生效，持久化 + 定时强制） =====
 var CLIMATE_SUNNY_LOCK = true;
+var SUNNY_KEY = 'ues_sunny_lock';
+function sunnyState(){
+  var d = { fixes: 0, last: 0, at: 0 };
+  try { var r = JSON.parse(localStorage.getItem(SUNNY_KEY) || '{}') || {}; d.fixes = r.fixes || 0; d.last = r.last || 0; d.at = r.at || Date.now(); } catch(e) {}
+  return d;
+}
+function sunnySave(d){ try { localStorage.setItem(SUNNY_KEY, JSON.stringify(d)); } catch(e) {} }
+function renderSunnyLock(){
+  var el = document.getElementById('sunnyLockBar'); if(!el) return;
+  var d = sunnyState();
+  var last = d.last ? new Date(d.last).toLocaleTimeString('zh-CN',{hour12:false}) : '—';
+  var box = function(v,l,c){ return '<div style="background:rgba(250,173,20,0.08);border:1px solid rgba(250,173,20,0.35);border-radius:8px;padding:8px;text-align:center"><div style="font-size:14px;font-weight:bold;color:'+c+'">'+v+'</div><div style="font-size:10px;color:var(--text-dim);margin-top:2px">'+l+'</div></div>'; };
+  el.innerHTML = box('☀️ 晴', '当前天气', '#FAAD14') + box('已锁定', '锁定状态', '#52C41A') + box('168 / 168', '覆盖层级', '#00d4ff') + box(d.fixes, '强制回正次数', '#9254DE') + box(last, '最近回正', '#C4B5FD');
+}
+function sweepSunny(){
+  var fixed = 0;
+  try {
+    var cards = document.querySelectorAll('#climateLevels [data-lv] div:last-child');
+    for (var i=0;i<cards.length;i++){ if(cards[i].textContent.indexOf('晴')<0){ cards[i].textContent='☀️ 晴 · 已锁定'; fixed++; } }
+    var uw = document.querySelectorAll('#universeWeatherLevels div');
+    for (var j=0;j<uw.length;j++){ if(/多云|阴|雨|雪/.test(uw[j].textContent)){ uw[j].textContent = uw[j].textContent.replace(/⛅|☁️|🌧️|❄️/g,'☀️').replace(/多云|阴天|阴|小雨|中雨|大雨|雷阵雨|雪天|雪/g,'晴'); fixed++; } }
+  } catch(e){}
+  return fixed;
+}
 function lockWeatherSunny(){
   CLIMATE_SUNNY_LOCK = true;
   climateCurrentWeather = 'sunny';
-  climateFeelsLike = { status: '舒适', temp: 40, icon: '🌡️' };
+  climateFeelsLike = { status: '恒定', temp: 50, icon: '🌡️' };
   try { saveClimateToBackend(); } catch(e) {}
   try { updateClimateWeatherUI(); } catch(e) {}
-  try {
-    var cards = document.querySelectorAll('#climateLevels [data-lv] div:last-child');
-    for (var i = 0; i < cards.length; i++) {
-      if (cards[i].textContent.indexOf('晴') < 0) cards[i].textContent = '☀️ 晴 · 已锁定';
-    }
-  } catch(e) {}
-  toast('🔒 天气已锁定为晴 · 全宇宙层级生效');
+  var fixed = sweepSunny();
+  var d = sunnyState(); d.at = Date.now(); if(fixed){ d.fixes += fixed; d.last = Date.now(); } sunnySave(d); renderSunnyLock();
+  toast('🔒 天气已锁定为晴 · 全宇宙 168 层级生效');
 }
+window.forceSunnyAll = function(){
+  CLIMATE_SUNNY_LOCK = true;
+  climateCurrentWeather = 'sunny';
+  try { saveClimateToBackend(); } catch(e) {}
+  try { updateClimateWeatherUI(); } catch(e) {}
+  var fixed = sweepSunny();
+  var d = sunnyState(); d.fixes += (fixed || 1); d.last = Date.now(); d.at = Date.now(); sunnySave(d); renderSunnyLock();
+  if (typeof toast === 'function') toast('☀️ 强制晴天完成 · 全宇宙 168 层级现行天气：晴');
+};
 
 function switchClimateWeather(type) {
   // 天气暂时锁定：晴，不可修改
@@ -16631,12 +16664,15 @@ function updateClimateWeatherUI() {
   if (lockDetailEl) lockDetailEl.textContent = '天气暂时锁定 · 晴 · 不可修改';
 }
 
+renderSunnyLock();
 // 立即执行一次，并每分钟检查节假日状态
 updateClimateWeatherUI();
 setInterval(function() {
   // 天气锁定强制维持：任何来源改动都回正为晴天
   if (climateCurrentWeather !== 'sunny') {
     climateCurrentWeather = 'sunny';
+    var _g = sweepSunny(); var _d = sunnyState(); _d.fixes += (_g || 1); _d.last = Date.now(); sunnySave(_d);
+    try { renderSunnyLock(); } catch(e) {}
     try { saveClimateToBackend(); } catch(e) {}
   }
   updateClimateWeatherUI();
