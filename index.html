@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.11.2 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · 21 宇宙全超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.11.3 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · 21 宇宙全超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.2 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.3 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -2542,7 +2542,7 @@ select option{background:#040b1a;color:var(--cyan)}
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
             <div style="font-size:22px">🧠</div>
             <div style="font-size:12px;font-weight:bold;color:var(--text);margin:4px 0">意识传输</div>
-            <div style="font-size:10px;color:#52C41A">● 量子通道</div>
+            <div style="font-size:10px;color:#52C41A">● 超量子通道</div>
             <div style="font-size:9px;color:var(--text-dim)">永生/复活/医疗共用</div>
           </div>
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
@@ -2849,15 +2849,17 @@ select option{background:#040b1a;color:var(--cyan)}
       <div style="padding:16px">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
           <span style="font-size:12px;color:var(--text-dim)">当前高度角：</span>
-          <b style="font-size:22px;color:#FACC15;text-shadow:0 0 10px rgba(250,204,21,0.5)" id="sunAngleVal">70°</b>
+          <b style="font-size:22px;color:#FACC15;text-shadow:0 0 10px rgba(250,204,21,0.5)" id="sunAngleVal">--°</b>
+          <span style="font-size:11px;color:var(--text-dim)">方位角 <b id="sunAzimuthVal" style="color:#00d4ff">--°</b> · 变化率 <b id="sunRateVal" style="color:#52C41A">--°/h</b></span>
           <span style="flex:1"></span>
-          <button class="btn cyan" onclick="toast('☀️ 已开启自动追踪最优光照角度')">🤖 自动最优</button>
+          <button class="btn cyan" onclick="toast('☀️ 已开启自动追踪最优光照角度 · 实时连续变化')">🤖 自动最优</button>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px;font-size:11px">
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">清晨 🌅<br><b style="color:#FACC15">70°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">正午 ☀️<br><b style="color:#FACC15">80°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">傍晚 🌇<br><b style="color:#FACC15">70°</b></div>
-                  </div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">清晨 🌅<br><b style="color:#FACC15">60°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">正午 ☀️<br><b style="color:#FACC15">90°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">傍晚 🌇<br><b style="color:#FACC15">60°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">夜间 🌃<br><b style="color:#FACC15">30°</b></div>
+        </div>
 
         <!-- ⚡ 最快的速度测温自动维持 50°C -->
         <div style="margin-top:12px;background:rgba(82,196,26,0.08);border:1px solid rgba(82,196,26,0.35);border-radius:8px;padding:10px">
@@ -2904,14 +2906,14 @@ select option{background:#040b1a;color:var(--cyan)}
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;font-size:11px">
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌅 清晨<br><b style="color:#FACC15">70°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌤️ 上午<br><b style="color:#FACC15" id="sunAngleMorning">70°→80°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">☀️ 正午<br><b style="color:#FACC15">80°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌇 下午<br><b style="color:#FACC15" id="sunAngleAfternoon">80°→70°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌆 傍晚<br><b style="color:#FACC15">70°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌃 夜间<br><b style="color:#FACC15">70°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌅 清晨<br><b style="color:#FACC15">60°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌤️ 上午<br><b style="color:#FACC15" id="sunAngleMorning">60°→90°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">☀️ 正午<br><b style="color:#FACC15">90°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌇 下午<br><b style="color:#FACC15" id="sunAngleAfternoon">90°→60°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌆 傍晚<br><b style="color:#FACC15">60°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌃 夜间<br><b style="color:#FACC15">30°</b></div>
         </div>
-        <div style="margin-top:10px;font-size:10px;color:var(--text-dim);text-align:center">☀️ 太阳永不落山 · 全宇宙最优光照 · 实时追踪 · 每帧刷新</div>
+        <div style="margin-top:10px;font-size:10px;color:var(--text-dim);text-align:center">☀️ 太阳永不落山 · 全宇宙最优光照 · 高度角按秒连续变化（30°~90°）· 轨迹点实时移动</div>
       </div>
     </div>
 
@@ -2934,7 +2936,7 @@ select option{background:#040b1a;color:var(--cyan)}
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
             <div style="font-size:22px">🌤️</div>
             <div style="font-size:12px;font-weight:bold;color:var(--text);margin:4px 0">气象指令传输</div>
-            <div style="font-size:10px;color:#52C41A">● 量子通道</div>
+            <div style="font-size:10px;color:#52C41A">● 超量子通道</div>
             <div style="font-size:9px;color:var(--text-dim)">温度/天气/灾害同步</div>
           </div>
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
@@ -2967,7 +2969,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">🌤️ 当前天气 · 锁定</div>
             <div id="climateWeatherIcon" style="font-size:26px;line-height:1.2">☀️</div>
             <div id="climateWeatherText" style="font-size:18px;font-weight:bold;color:#FAAD14">☀️ 晴（已锁定）</div>
-            <div id="climateFeelsLikeText" style="font-size:10px;color:#52C41A;margin-top:4px">🌡️ 体感温度 · 舒适 · 50°C · 全宇宙最优天气 · 阳光明媚</div>
+            <div id="climateFeelsLikeText" style="font-size:10px;color:#52C41A;margin-top:4px">🌡️ 体感温度 · 恒定 · 50°C · 全宇宙最优天气 · 阳光明媚</div>
             <div style="font-size:10px;color:#FAAD14;margin-top:4px">☀️ 太阳高度角 · <b>自动追踪</b> · 光照充足 · 已解锁</div>
           </div>
 
@@ -3750,7 +3752,7 @@ select option{background:#040b1a;color:var(--cyan)}
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
             <div style="font-size:22px">📊</div>
             <div style="font-size:12px;font-weight:bold;color:var(--text);margin:4px 0">人品数据传输</div>
-            <div style="font-size:10px;color:#52C41A">● 量子通道</div>
+            <div style="font-size:10px;color:#52C41A">● 超量子通道</div>
             <div style="font-size:9px;color:var(--text-dim)">karma/意识状态/工作表现同步</div>
           </div>
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
@@ -4285,7 +4287,7 @@ select option{background:#040b1a;color:var(--cyan)}
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
             <div style="font-size:22px">🚨</div>
             <div style="font-size:12px;font-weight:bold;color:var(--text);margin:4px 0">预警指令传输</div>
-            <div style="font-size:10px;color:#52C41A">● 量子通道</div>
+            <div style="font-size:10px;color:#52C41A">● 超量子通道</div>
             <div style="font-size:9px;color:var(--text-dim)">威胁识别/防护指令同步</div>
           </div>
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
@@ -5376,7 +5378,7 @@ select option{background:#040b1a;color:var(--cyan)}
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
             <div style="font-size:22px">🧬</div>
             <div style="font-size:12px;font-weight:bold;color:var(--text);margin:4px 0">医疗数据传输</div>
-            <div style="font-size:10px;color:#52C41A">● 量子通道</div>
+            <div style="font-size:10px;color:#52C41A">● 超量子通道</div>
             <div style="font-size:9px;color:var(--text-dim)">病历/基因/纳米机器人指令</div>
           </div>
           <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center">
@@ -6670,7 +6672,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.2 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.3 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -10154,29 +10156,46 @@ setInterval(function(){
   var dt = document.getElementById('feelsLikeAutoDetail');
   var fl = document.getElementById('climateFeelsLikeText');
   if (st) st.textContent = (offline ? '🔵 离线保持 50°C' : '🟢 保持 50°C');
-  if (dt) dt.textContent = (offline ? '离线模式 · 体感温度仍自动保持 50°C · 本地运行不受断网影响' : '自动保持 50°C · 舒适体感 · 离线也自动保持 · 不可修改');
-  if (fl) fl.textContent = (offline ? '🌡️ 体感温度 · 舒适 · 50°C · 离线保持中' : '🌡️ 体感温度 · 舒适 · 50°C · 自动保持中 · 阳光明媚');
+  if (dt) dt.textContent = (offline ? '离线模式 · 体感温度仍自动保持 50°C · 本地运行不受断网影响' : '自动保持 50°C · 恒定体感 · 离线也自动保持 · 不可修改');
+  if (fl) fl.textContent = (offline ? '🌡️ 体感温度 · 恒定 · 50°C · 离线保持中' : '🌡️ 体感温度 · 恒定 · 50°C · 自动保持中 · 阳光明媚');
 }, 1000);
 
-/* ===== 太阳高度角 · 按时间自动调节（清晨/傍晚60° 正午80° 夜间保持60°） ===== */
+/* ===== 太阳高度角 · 连续实时变化（30°~90° 正弦轨迹，含方位角/变化率） ===== */
 (function(){
-  function getTargetAngle(hour, minute){
-    var t = hour + minute/60;
-    if(t >= 6 && t < 9) return 70;            // 清晨 70°
-    if(t >= 9 && t < 11) return Math.round(70 + (t-9)/2 * 10);  // 上午平滑升到 80
-    if(t >= 11 && t < 14) return 80;          // 正午 80°
-    if(t >= 14 && t < 17) return Math.round(80 - (t-14)/3 * 10); // 下午平滑降到 70
-    if(t >= 17 && t < 19) return 70;          // 傍晚 70°
-    return 70;                                 // 夜间保持 70°（永不落山）
+  var TAU=Math.PI*2;
+  function elevation(t){ return 60 + 30*Math.sin(Math.PI*(t-6)/12); }
+  function azimuth(t){ return (90 + 180*((t-6)/12)) % 360; }
+  function rate(t){ return 30*Math.cos(Math.PI*(t-6)/12)*Math.PI/12; }
+  function dirName(az){
+    var names=['北','东北偏北','东北','东北偏东','东','东南偏东','东南','东南偏南','南','西南偏南','西南','西南偏西','西','西北偏西','西北','西北偏北'];
+    var idx=Math.round(((az%360)+360)%360/22.5)%16; return names[idx];
   }
-  setInterval(function(){
-    var now = new Date();
-    var angle = getTargetAngle(now.getHours(), now.getMinutes());
-    var val = document.getElementById('sunAngleVal');
-    var disp = document.getElementById('sunAngleDisplay');
-    if(val) val.textContent = angle + '°';
-    if(disp) disp.textContent = angle + '°（自动）';
-  }, 1000);
+  function phaseOf(t){
+    if(t>=5&&t<8) return '🌅 清晨';
+    if(t>=8&&t<11) return '🌤️ 上午';
+    if(t>=11&&t<14) return '☀️ 正午';
+    if(t>=14&&t<17) return '🌇 下午';
+    if(t>=17&&t<19) return '🌆 傍晚';
+    return '🌃 夜间';
+  }
+  function tick(){
+    var now=new Date();
+    var t=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+    var ang=elevation(t), az=(azimuth(t)+360)%360, rt=rate(t);
+    window.sunElevation=ang;
+    var v=document.getElementById('sunAngleVal'); if(v) v.textContent=ang.toFixed(1)+'°';
+    var d=document.getElementById('sunAngleDisplay'); if(d) d.textContent=ang.toFixed(1)+'°（实时变化）';
+    var live=document.getElementById('sunAngleLive'); if(live) live.textContent=ang.toFixed(1)+'°';
+    var azv=document.getElementById('sunAzimuthVal'); if(azv) azv.textContent=az.toFixed(0)+'° '+dirName(az);
+    var rt2=document.getElementById('sunRateVal'); if(rt2) rt2.textContent=(rt>=0?'+':'')+rt.toFixed(1)+'°/h';
+    var ck=document.getElementById('sunAngleClock');
+    if(ck) ck.textContent=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2)+':'+('0'+now.getSeconds()).slice(-2);
+    var ph=document.getElementById('sunAnglePhase'); if(ph) ph.textContent=phaseOf(t);
+    var dot=document.getElementById('sunTrajectoryDot'); if(dot) dot.style.left=Math.max(0,Math.min(100,(ang/90)*100))+'%';
+    var m=document.getElementById('sunAngleMorning'); if(m) m.textContent='60°→90°';
+    var af=document.getElementById('sunAngleAfternoon'); if(af) af.textContent='90°→60°';
+  }
+  tick(); setInterval(tick,250);
 })();
 
 /* ===== 全宇宙层级 · 宇宙空间站 8卡片实时状态 ===== */
@@ -16271,12 +16290,12 @@ var climateWeatherNames = {sunny: '晴天', cloudy: '多云', rain: '小雨', sn
 var climateWeatherIcons = {sunny: '☀️', cloudy: '☁️', rain: '🌧️', snow: '❄️'};
 // 体感温度配置（最优模式=晴天=舒适状态）
 var climateFeelsLikeConfig = {
-  sunny:  { status: '舒适', temp: 50, icon: '🌡️' },
+  sunny:  { status: '舒适', temp: 40, icon: '🌡️' },
   cloudy: { status: '舒适', temp: 21, icon: '🌡️' },
   rain:   { status: '凉爽', temp: 18, icon: '🌧️' },
   snow:   { status: '寒冷', temp: 5,  icon: '❄️' }
 };
-var climateFeelsLike = { status: '舒适', temp: 50, icon: '🌡️' };
+var climateFeelsLike = { status: '舒适', temp: 40, icon: '🌡️' };
 
 // ========== 各层级气候锁定配置（全层级：体感50 · 室外统一40） ==========
 var CLIMATE_LAYER_CONFIG = {
@@ -16384,12 +16403,12 @@ var indoorTickStarted = false;
 
 function initIndoorClimate(){
   INDOOR_SPACES.forEach(function(s){
-    indoorSpaces[s.id] = (s.id === 'workstation') ? {current: 50, target: 50} : {current: 30, target: 30};
+    indoorSpaces[s.id] = (s.id === 'workstation') ? {current: 40, target: 40} : {current: 30, target: 30};
   });
   loadIndoorFromBackend();
   if(indoorSpaces['workstation']){
-    indoorSpaces['workstation'].target = 50;
-    if(indoorSpaces['workstation'].current < 50) indoorSpaces['workstation'].current = 50;
+    indoorSpaces['workstation'].target = 40;
+    if(indoorSpaces['workstation'].current < 40) indoorSpaces['workstation'].current = 40;
   }
   renderIndoorClimate();
   if(!indoorTickStarted){
@@ -16464,9 +16483,9 @@ function indoorAdj(id, delta){
 }
 
 function lockWorkstation50(){
-  if(!indoorSpaces['workstation']) indoorSpaces['workstation'] = {current:50, target:50};
-  indoorSpaces['workstation'].target = 50;
-  indoorSpaces['workstation'].current = 50;
+  if(!indoorSpaces['workstation']) indoorSpaces['workstation'] = {current:40, target:40};
+  indoorSpaces['workstation'].target = 40;
+  indoorSpaces['workstation'].current = 40;
   saveIndoorToBackend();
   renderIndoorClimate();
   updateWorkstationClimateCard();
@@ -16552,7 +16571,7 @@ var CLIMATE_SUNNY_LOCK = true;
 function lockWeatherSunny(){
   CLIMATE_SUNNY_LOCK = true;
   climateCurrentWeather = 'sunny';
-  climateFeelsLike = { status: '舒适', temp: 50, icon: '🌡️' };
+  climateFeelsLike = { status: '舒适', temp: 40, icon: '🌡️' };
   try { saveClimateToBackend(); } catch(e) {}
   try { updateClimateWeatherUI(); } catch(e) {}
   try {
