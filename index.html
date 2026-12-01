@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.11.3 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · 21 宇宙全超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.11.4 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · 21 宇宙全超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.3 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.4 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -2855,10 +2855,10 @@ select option{background:#040b1a;color:var(--cyan)}
           <button class="btn cyan" onclick="toast('☀️ 已开启自动追踪最优光照角度 · 实时连续变化')">🤖 自动最优</button>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px;font-size:11px">
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">清晨 🌅<br><b style="color:#FACC15">60°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">清晨 🌅<br><b style="color:#FACC15">80°</b></div>
           <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">正午 ☀️<br><b style="color:#FACC15">90°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">傍晚 🌇<br><b style="color:#FACC15">60°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">夜间 🌃<br><b style="color:#FACC15">30°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">傍晚 🌇<br><b style="color:#FACC15">80°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">夜间 🌃<br><b style="color:#FACC15">70°</b></div>
         </div>
 
         <!-- ⚡ 最快的速度测温自动维持 50°C -->
@@ -2906,14 +2906,14 @@ select option{background:#040b1a;color:var(--cyan)}
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;font-size:11px">
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌅 清晨<br><b style="color:#FACC15">60°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌤️ 上午<br><b style="color:#FACC15" id="sunAngleMorning">60°→90°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌅 清晨<br><b style="color:#FACC15">80°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌤️ 上午<br><b style="color:#FACC15" id="sunAngleMorning">80°→90°</b></div>
           <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">☀️ 正午<br><b style="color:#FACC15">90°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌇 下午<br><b style="color:#FACC15" id="sunAngleAfternoon">90°→60°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌆 傍晚<br><b style="color:#FACC15">60°</b></div>
-          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌃 夜间<br><b style="color:#FACC15">30°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌇 下午<br><b style="color:#FACC15" id="sunAngleAfternoon">90°→80°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌆 傍晚<br><b style="color:#FACC15">80°</b></div>
+          <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;text-align:center">🌃 夜间<br><b style="color:#FACC15">70°</b></div>
         </div>
-        <div style="margin-top:10px;font-size:10px;color:var(--text-dim);text-align:center">☀️ 太阳永不落山 · 全宇宙最优光照 · 高度角按秒连续变化（30°~90°）· 轨迹点实时移动</div>
+        <div style="margin-top:10px;font-size:10px;color:var(--text-dim);text-align:center">☀️ 太阳永不落山 · 全宇宙最优光照 · 高度角按秒连续变化（70°~90°）· 轨迹点实时移动</div>
       </div>
     </div>
 
@@ -6672,7 +6672,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.3 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.4 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -10163,9 +10163,24 @@ setInterval(function(){
 /* ===== 太阳高度角 · 连续实时变化（30°~90° 正弦轨迹，含方位角/变化率） ===== */
 (function(){
   var TAU=Math.PI*2;
-  function elevation(t){ return 60 + 30*Math.sin(Math.PI*(t-6)/12); }
-  function azimuth(t){ return (90 + 180*((t-6)/12)) % 360; }
-  function rate(t){ return 30*Math.cos(Math.PI*(t-6)/12)*Math.PI/12; }
+  // 分段余弦插值：06:00 80° / 12:00 90°（天顶）/ 18:00 80° / 00:00 70°，接头处导数为 0，连续平滑
+  function elevation(t){
+    t=((t%24)+24)%24;
+    if(t>=6&&t<12)  return 85 - 5*Math.cos(Math.PI*(t-6)/6);
+    if(t>=12&&t<18) return 85 + 5*Math.cos(Math.PI*(t-12)/6);
+    if(t>=18)       return 75 + 5*Math.cos(Math.PI*(t-18)/6);
+    return 75 - 5*Math.cos(Math.PI*t/6);
+  }
+  function azimuth(t){ t=((t%24)+24)%24; return (90 + 180*((t-6)/12)) % 360; }
+  function rate(t){
+    t=((t%24)+24)%24;
+    var k=Math.PI/6;
+    if(t>=6&&t<12)  return 5*k*Math.sin(Math.PI*(t-6)/6);
+    if(t>=12&&t<18) return -5*k*Math.sin(Math.PI*(t-12)/6);
+    if(t>=18)       return -5*k*Math.sin(Math.PI*(t-18)/6);
+    return 5*k*Math.sin(Math.PI*t/6);
+  }
+  window.sunAngleAt=function(t){ return {elevation:elevation(t),azimuth:(azimuth(t)+360)%360,rate:rate(t)}; };
   function dirName(az){
     var names=['北','东北偏北','东北','东北偏东','东','东南偏东','东南','东南偏南','南','西南偏南','西南','西南偏西','西','西北偏西','西北','西北偏北'];
     var idx=Math.round(((az%360)+360)%360/22.5)%16; return names[idx];
@@ -10192,8 +10207,8 @@ setInterval(function(){
     if(ck) ck.textContent=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2)+':'+('0'+now.getSeconds()).slice(-2);
     var ph=document.getElementById('sunAnglePhase'); if(ph) ph.textContent=phaseOf(t);
     var dot=document.getElementById('sunTrajectoryDot'); if(dot) dot.style.left=Math.max(0,Math.min(100,(ang/90)*100))+'%';
-    var m=document.getElementById('sunAngleMorning'); if(m) m.textContent='60°→90°';
-    var af=document.getElementById('sunAngleAfternoon'); if(af) af.textContent='90°→60°';
+    var m=document.getElementById('sunAngleMorning'); if(m) m.textContent='80°→90°';
+    var af=document.getElementById('sunAngleAfternoon'); if(af) af.textContent='90°→80°';
   }
   tick(); setInterval(tick,250);
 })();

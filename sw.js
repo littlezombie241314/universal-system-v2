@@ -1,8 +1,8 @@
 /* 每个宇宙恒等系统 · Service Worker
- * 版本: v1.11.3
+ * 版本: v1.11.4
  * 作用: 让系统在云 / ARM 工控板 / Android / iOS / 鸿蒙 上离线可启动、可安装、可运行
  */
-const VERSION = 'ues-v1.11.3';
+const VERSION = 'ues-v1.11.4';
 const CORE_CACHE = `${VERSION}-core`;
 
 const CORE_ASSETS = [
