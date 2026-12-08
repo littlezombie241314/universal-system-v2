@@ -353,17 +353,21 @@ app.get('/api/resurrection/state', (req, res) => res.json({
   ts: Date.now()
 }));
 
-/* ================= ☀️ 太阳 / 🌌 宇宙 全网统一计数（每 10 秒各 +1） ================= */
-// 计数 = 基准 21 + 经过的 10 秒间隔数，服务端按时间计算，所有客户端看到同一个数字
-const SUNUNI_INTERVAL_MS = 10000;
-const SUNUNI_BASE = 100000000000; // 宇宙 / 太阳 / 星球统一 1000亿基准
-const PLANET_BASE = 100000000000; // 星球基准 1000 亿，随太阳同步每步 +1
+/* ================= ☀️ 太阳 / 🌌 宇宙 / 🪐 星球 全网统一计数（每 1 秒各 +1） ================= */
+// 计数 = 1000 亿基准 + 历史 10 秒步数（结算进基准，保证数值连续）+ 切换后经过的秒数
+const SUNUNI_INTERVAL_MS = 1000;          // 现行节拍：每 1 秒 +1
+const SUNUNI_LEGACY_INTERVAL_MS = 10000;  // 历史节拍：每 10 秒 +1
+const SUNUNI_BASE = 100000000000;         // 宇宙 / 太阳 / 星球统一 1000 亿基准
+const PLANET_BASE = 100000000000;         // 星球基准 1000 亿，随太阳同步每步 +1
 const SUNUNI_EPOCH = Date.parse(process.env.SUNUNI_EPOCH || '2026-12-08T00:00:00+08:00');
+// 切换为「每 1 秒 +1」的时刻；此前按 10 秒累计的步数先结算进基准，数字不跳变
+const SUNUNI_SWITCH_AT = Date.parse(process.env.SUNUNI_SWITCH_AT || '2026-12-08T17:00:00+08:00');
+const SUNUNI_BASE_EFFECTIVE = SUNUNI_BASE + Math.max(0, Math.floor((SUNUNI_SWITCH_AT - SUNUNI_EPOCH) / SUNUNI_LEGACY_INTERVAL_MS));
 
 function sunUniState() {
   const now = Date.now();
-  const steps = Math.max(0, Math.floor((now - SUNUNI_EPOCH) / SUNUNI_INTERVAL_MS));
-  const n = SUNUNI_BASE + steps;
+  const steps = (now > SUNUNI_SWITCH_AT) ? Math.floor((now - SUNUNI_SWITCH_AT) / SUNUNI_INTERVAL_MS) : 0;
+  const n = SUNUNI_BASE_EFFECTIVE + steps;
   return {
     success: true,
     module: 'sununi',
@@ -376,8 +380,10 @@ function sunUniState() {
     paused: false,
     permanent: true,
     intervalMs: SUNUNI_INTERVAL_MS,
+    perSecond: 1,
     epoch: SUNUNI_EPOCH,
-    nextInMs: (now < SUNUNI_EPOCH) ? (SUNUNI_EPOCH - now) : (SUNUNI_INTERVAL_MS - ((now - SUNUNI_EPOCH) % SUNUNI_INTERVAL_MS)),
+    switchAt: SUNUNI_SWITCH_AT,
+    nextInMs: (now < SUNUNI_SWITCH_AT) ? (SUNUNI_SWITCH_AT - now) : (SUNUNI_INTERVAL_MS - ((now - SUNUNI_SWITCH_AT) % SUNUNI_INTERVAL_MS)),
     source: 'global-server',
     ts: now
   };
