@@ -413,6 +413,23 @@ app.get('/api/disaster/state', (req, res) => {
   res.set('Cache-Control', 'no-store, max-age=0');
   res.json(disasterZeroState());
 });
+/* ================= 气温自动升温至 40°C（0 自然灾害前提） ================= */
+const TEMP_RAMP = { target: 40, step: 0.2, intervalMs: 2000, gate: '0自然灾害', hold: true };
+app.get('/api/climate/temp-ramp', (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  res.json({
+    ok: true,
+    target: TEMP_RAMP.target,
+    step: TEMP_RAMP.step,
+    intervalMs: TEMP_RAMP.intervalMs,
+    hold: TEMP_RAMP.hold,
+    gate: TEMP_RAMP.gate,
+    disasterTotal: disasterZeroState().total,
+    allowed: disasterZeroState().total === 0,
+    ts: Date.now()
+  });
+});
+
 app.post('/api/disaster/enforce', (req, res) => {
   res.set('Cache-Control', 'no-store, max-age=0');
   res.json(disasterZeroState());
