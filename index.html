@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.12.0 · ☀️ 晴 50°C · ☀️太阳/🌌宇宙 1:1 自动同步扩容 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · 21 宇宙全超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.12.1 · ☀️ 晴 50°C · 🌌宇宙/☀️太阳 10s 各 +1 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.0 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.1 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -6720,7 +6720,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.0 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.1 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -20821,6 +20821,8 @@ try{scanHistoryRender();}catch(e){}
     if(bd){ bd.textContent=(st.uni===st.sun)?'✓ 同步中 · 差值 0':'⚠ 差值 '+Math.abs(st.uni-st.sun); bd.style.color=(st.uni===st.sun)?'#52C41A':'#FF4D4F'; }
     var cu=document.getElementById('cosmosUniNum'); if(cu) cu.textContent=st.uni;
     var cs=document.getElementById('cosmosSunNum'); if(cs) cs.textContent=st.sun;
+    var tu=document.getElementById('topUniCount'); if(tu) tu.textContent=st.uni;
+    var ts=document.getElementById('topSunCount'); if(ts) ts.textContent=st.sun;
     var ai=document.getElementById('sunUniAutoInfo');
     if(ai) ai.textContent=(st.auto?'运行中 · 每 '+(AUTO_MS/1000)+' 秒 +'+AUTO_STEP+' 宇宙 +'+AUTO_STEP+' 太阳':'已暂停 · 恢复后继续 1:1 自动扩容');
     var ab=document.getElementById('sunUniAutoBtn'); if(ab) ab.textContent=st.auto?'⏸️ 暂停':'▶️ 恢复';
