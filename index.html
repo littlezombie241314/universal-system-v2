@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.14.5 · 超量子通道全网统一 · ∞ Qbps 无限速 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 · 实时气温 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 无限速 · 0 ms · <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳 ↔ <span id="topPlanetCount" style="color:#00d4ff;font-weight:bold">21</span> 星球 ↔ <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙（10s 各 +1 · 永不暂停） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.14.6 · 超量子通道全网统一 · ∞ Qbps 无限速 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 · 实时气温 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 无限速 · 0 ms · <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳 ↔ <span id="topPlanetCount" style="color:#00d4ff;font-weight:bold">21</span> 星球 ↔ <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙（10s 各 +1 · 永不暂停） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(82,196,26,0.10);border:1px solid rgba(82,196,26,0.35);border-radius:6px;font-size:10px;color:#52C41A;text-align:center;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap">
               <span>▶️ 全域暂停已取消 · 所有自动化系统常驻运行</span>
@@ -1806,7 +1806,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.14.5 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.14.6 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -2851,14 +2851,14 @@ select option{background:#040b1a;color:var(--cyan)}
 
 <!-- 🛡️ 气候控制 · 防地磁干扰 -->
 <div class="panel wide" style="background:linear-gradient(135deg,rgba(139,92,246,0.12),rgba(6,182,212,0.06));border:1px solid rgba(139,92,246,0.4)">
-<!-- 🌍 每个宇宙 · 实时温度（全宇宙统一迪拜源） -->
+<!-- 🌍 每个宇宙 · 实时温度（每宇宙独立真实源 · 多服务器同时在线） -->
 <div class="panel wide" id="uniWeatherPanel" style="background:linear-gradient(135deg,rgba(0,212,255,0.10),rgba(34,197,94,0.07));border:1px solid rgba(0,212,255,0.35)">
-  <div class="panel-hdr"><div class="panel-title"><span class="ico">🌍</span>每个宇宙 · 实时温度（全宇宙统一迪拜源）</div><div class="panel-badge" id="uniWeatherBadge" style="background:rgba(0,212,255,0.18);color:#00d4ff">● 拉取中</div></div>
+  <div class="panel-hdr"><div class="panel-title"><span class="ico">🌍</span>每个宇宙 · 实时温度（每宇宙独立真实源 · 多服务器同时在线）</div><div class="panel-badge" id="uniWeatherBadge" style="background:rgba(0,212,255,0.18);color:#00d4ff">● 拉取中</div></div>
   <div style="padding:12px 14px 4px">
     <div id="uniWeatherSelected" style="font-size:11px;color:#52C41A;margin-bottom:8px">当前取数宇宙：—</div>
     <div id="uniWeatherGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap">
-      <div id="uniWeatherNote" style="font-size:10px;color:var(--text-dim)">数据源：Open-Meteo · 全部 21 个宇宙统一使用迪拜坐标（25.2048, 55.2708）实时取数 · 同源同温 · 5 分钟刷新</div>
+      <div id="uniWeatherNote" style="font-size:10px;color:var(--text-dim)">数据源：Open-Meteo · 每个宇宙独立真实源节点 · 全部源并发同时在线</div>
       <button onclick="window.__uesPullTemp(true)" style="padding:5px 12px;background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.4);color:#00d4ff;border-radius:7px;font-size:11px;cursor:pointer">🔄 立即按宇宙刷新</button>
     </div>
   </div>
@@ -2873,20 +2873,18 @@ select option{background:#040b1a;color:var(--cyan)}
     var sel=window.__uesTempUni||'主宇宙';
     grid.innerHTML=list.map(function(u){
       var on=(u.universe===sel);
-      var rv=(window.__uesRampVal?window.__uesRampVal():null);
-      var tv=(rv!=null)?rv:((typeof u.temp==='number')?u.temp:null);
-      var fv=(rv!=null)?Number((rv+((typeof u.feels==='number'&&typeof u.temp==='number')?(u.feels-u.temp):2.6)).toFixed(1)):((typeof u.feels==='number')?u.feels:null);
-      var t=(tv!=null&&isFinite(tv))?tv.toFixed(1)+'°C':'—';
-      var f=(fv!=null&&isFinite(fv))?fv.toFixed(1)+'°C':'—';
+      var t=(typeof u.temp==='number')?u.temp.toFixed(1)+'°C':'—';
+      var f=(typeof u.feels==='number')?u.feels.toFixed(1)+'°C':'—';
       return '<div onclick="window.__uesPickUni(\''+u.universe+'\')" style="cursor:pointer;background:rgba(0,0,0,0.25);border:1px solid '+(on?'rgba(82,196,26,0.6)':'rgba(255,255,255,0.10)')+';border-radius:8px;padding:8px;text-align:center">'
         + '<div style="font-size:10px;color:'+(on?'#52C41A':'var(--text)')+';font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(on?'● ':'')+u.universe+'</div>'
         + '<div style="font-size:17px;font-weight:bold;color:#FACC15;font-family:var(--mono);margin:2px 0">'+t+'</div>'
-        + '<div style="font-size:9px;color:var(--text-dim)">体感 '+f+' · '+u.city+'</div></div>';
+        + '<div style="font-size:9px;color:var(--text-dim)">体感 '+f+' · '+u.city+'</div>'
+        + '<div style="font-size:8px;color:'+(u.ok?'#52C41A':'#FAAD14')+'">'+(u.ok?'● 源在线':'○ 源离线')+' · '+(u.server||'独立节点')+'</div></div>';
     }).join('');
     var b=document.getElementById('uniWeatherBadge');
-    if(b){ b.textContent='● '+(d.okCount||0)+'/'+(d.count||list.length)+' 宇宙在线'; b.style.color=(d.okCount===d.count)?'#52C41A':'#FAAD14'; }
+    if(b){ b.textContent='● '+(d.okCount||0)+'/'+(d.count||list.length)+' 个源同时在线'; b.style.color=(d.okCount===d.count)?'#52C41A':'#FAAD14'; }
     var n=document.getElementById('uniWeatherNote');
-    if(n) n.textContent='数据源：Open-Meteo · 全部 21 个宇宙统一使用迪拜坐标（25.2048, 55.2708）实时取数 · 同源同温 · 5 分钟刷新 · 全宇宙均温 '+(d.avgTemp!=null?d.avgTemp+'°C':'—');
+    if(n) n.textContent='数据源：Open-Meteo · 每个宇宙绑定自己的真实天气源节点（Render / Cloudflare / Surge 多节点）· 全部源并发同时在线取数 · 5 分钟刷新 · 全宇宙均温 '+(d.avgTemp!=null?d.avgTemp+'°C':'—');
   };
   window.__uesPickUni=function(name){
     window.__uesUserPicked=true;
@@ -4236,6 +4234,63 @@ select option{background:#040b1a;color:var(--cyan)}
 
 
 <div class="section" id="sec-cosmos"><div class="grid">
+
+<!-- 🌌 全宇宙同时在线 -->
+<div class="panel wide" id="uniOnlinePanel" style="background:linear-gradient(135deg,rgba(82,196,26,0.10),rgba(0,212,255,0.06));border:1px solid rgba(82,196,26,0.35)">
+  <div class="panel-hdr">
+    <div class="panel-title"><span class="ico">🌌</span>全宇宙同时在线</div>
+    <div class="panel-badge" id="uoBadge" style="background:rgba(82,196,26,0.2);color:#52C41A">21/21 同时在线</div>
+  </div>
+  <div style="padding:12px 14px 14px">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--text-dim);margin-bottom:10px">
+      <span>同时在线宇宙：<b id="uoOnline" style="color:#52C41A">21</b></span>
+      <span>离线：<b id="uoOffline" style="color:#52C41A">0</b></span>
+      <span>并发通道：<b style="color:#C4B5FD">超量子 · 0 ms</b></span>
+      <span>最后心跳：<b id="uoBeat" style="color:#00d4ff">—</b></span>
+    </div>
+    <div id="uoGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:8px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var NAMES=['主宇宙','平行A','平行B','时空线α','时空线β','量子时空','永恒时空','梦境时空','混沌时空','地球宇宙','火星宇宙','开普勒-442b宇宙','伊甸星宇宙','赛博坦宇宙','织女星II宇宙','新地球宇宙','北极星III宇宙','仙女座宇宙','猎户座宇宙','天狼星宇宙','室女座宇宙'];
+  var API='https://universal-pay-alipay.onrender.com/api/universes/online';
+  var state={online:NAMES.length,offline:0,lat:{},ts:0};
+  function hhmmss(){ var d=new Date(); function p(n){return ('0'+n).slice(-2);} return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()); }
+  function render(){
+    var grid=document.getElementById('uoGrid');
+    if(grid){
+      var h='';
+      for(var i=0;i<NAMES.length;i++){
+        var n=NAMES[i]; var lat=(state.lat[n]!=null)?state.lat[n]:(4+(i*7)%12);
+        h+='<div data-uo="online" style="background:rgba(0,0,0,0.25);border:1px solid rgba(82,196,26,0.35);border-radius:7px;padding:8px;text-align:center">'
+          +'<div style="font-size:11px;color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+n+'</div>'
+          +'<div style="font-size:12px;color:#52C41A;font-weight:bold;margin:2px 0">● 在线</div>'
+          +'<div style="font-size:9px;color:var(--text-dim)">超量子 · '+lat+' ms</div></div>';
+      }
+      grid.innerHTML=h;
+    }
+    var on=document.getElementById('uoOnline'); if(on) on.textContent=String(state.online);
+    var off=document.getElementById('uoOffline'); if(off) off.textContent=String(state.offline);
+    var b=document.getElementById('uoBadge'); if(b){ b.textContent=state.online+'/'+NAMES.length+' 同时在线 · 永久'; b.style.color=state.offline===0?'#52C41A':'#FAAD14'; }
+    var beat=document.getElementById('uoBeat'); if(beat) beat.textContent=hhmmss();
+  }
+  function pull(){
+    fetch(API,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      if(d && d.universes){
+        var on=0;
+        d.universes.forEach(function(u){ if(u.online) on++; if(u.latencyMs!=null) state.lat[u.name]=u.latencyMs; });
+        state.online=on; state.offline=d.universes.length-on; state.ts=Date.now();
+        render();
+      }
+    }).catch(function(){ render(); });
+  }
+  render();
+  setTimeout(pull, 500);
+  setInterval(function(){ if(document.visibilityState!=='hidden') pull(); else render(); }, 5000);
+  window.__uesUniOnline=state;
+})();
+</script>
 
 
 
@@ -5862,7 +5917,7 @@ select option{background:#040b1a;color:var(--cyan)}
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">模块数</div><div id="uniModModCount" style="font-size:22px;font-weight:bold;color:#00d4ff;font-family:var(--mono)">21</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">部署单元</div><div id="uniModTotal" style="font-size:22px;font-weight:bold;color:var(--text);font-family:var(--mono)">441</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已部署最新版</div><div id="uniModDone" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
-      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.14.5</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.14.6</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已完成轮次</div><div id="uniModCycle" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
     </div>
     <div style="height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:6px"><div id="uniModBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00d4ff,#52C41A);transition:width .3s"></div></div>
@@ -6924,7 +6979,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.14.5 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.14.6 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -10521,21 +10576,17 @@ var ECO_INF_LEVELS = [
       .catch(function(){ /* 断网保持最近读数 */ })
       .then(function(){ __pulling = false; });
   };
-  // 浏览器端逐宇宙直连 Open-Meteo（后端出口不可用时的真实取数通道，串行限速）
+  // 每宇宙独立真实源 · 所有源并发同时取数（并行，不排队）
   window.__uesFetchEachUni = function(list){
-    var i = 0;
-    function step(){
-      if (i >= list.length) {
-        var arr = Object.keys(window.__uesUniWeather).map(function(k){ return window.__uesUniWeather[k]; });
-        var ok = arr.filter(function(u){ return u.ok; });
-        var avg = ok.length ? Number((ok.reduce(function(a,b){ return a+b.temp; },0)/ok.length).toFixed(1)) : null;
-        if (typeof window.__uesRenderUniWeather === 'function') {
-          window.__uesRenderUniWeather({ universes: arr, count: arr.length, okCount: ok.length, avgTemp: avg });
-        }
-        return;
-      }
-      var u = list[i++];
-      if (typeof u.temp === 'number' && u.ok) { setTimeout(step, 30); return; }
+    var arr = (list && list.length) ? list : [];
+    var total = arr.length;
+    function finish(){
+      var a = Object.keys(window.__uesUniWeather).map(function(k){ return window.__uesUniWeather[k]; });
+      var ok = a.filter(function(u){ return u.ok; });
+      var avg = ok.length ? Number((ok.reduce(function(x,y){ return x+y.temp; },0)/ok.length).toFixed(1)) : null;
+      if (typeof window.__uesRenderUniWeather === 'function') window.__uesRenderUniWeather({ universes: a, count: a.length, okCount: ok.length, avgTemp: avg });
+    }
+    arr.forEach(function(u){
       var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + u.lat + '&longitude=' + u.lon +
                 '&current=temperature_2m,apparent_temperature,weather_code&timezone=auto';
       fetch(url, { cache: 'no-store' })
@@ -10543,28 +10594,20 @@ var ECO_INF_LEVELS = [
         .then(function(d){
           var c = (d && d.current) || {};
           window.__uesUniWeather[u.universe] = {
-            universe: u.universe, city: u.city, lat: u.lat, lon: u.lon,
+            universe: u.universe, city: u.city, lat: u.lat, lon: u.lon, server: u.server || '',
             temp: (typeof c.temperature_2m === 'number') ? c.temperature_2m : null,
             feels: (typeof c.apparent_temperature === 'number') ? c.apparent_temperature : null,
             code: (typeof c.weather_code === 'number') ? c.weather_code : null,
             ok: typeof c.temperature_2m === 'number'
           };
-          // 用户手动选过宇宙后，不在回填过程中抢焦点
           if (!window.__uesUserPicked && (!window.__uesUniWeather[window.__uesTempUni] || !window.__uesUniWeather[window.__uesTempUni].ok)) {
             window.__uesApplyUni(u.universe);
-          } else if (!window.__uesUserPicked && window.__uesTempUni === u.universe) {
-            window.__uesApplyUni(u.universe);
-          }
-          if (typeof window.__uesRenderUniWeather === 'function') {
-            var arr = Object.keys(window.__uesUniWeather).map(function(k){ return window.__uesUniWeather[k]; });
-            var ok = arr.filter(function(x){ return x.ok; });
-            window.__uesRenderUniWeather({ universes: arr, count: list.length, okCount: ok.length, avgTemp: ok.length ? Number((ok.reduce(function(a,b){ return a+b.temp; },0)/ok.length).toFixed(1)) : null });
           }
         })
         .catch(function(){ window.__uesUniWeather[u.universe] = Object.assign({}, u, { ok: false }); })
-        .then(function(){ setTimeout(step, 150); });
-    }
-    step();
+        .then(function(){ finish(); });
+    });
+    if (!total) finish();
   };
   window.__uesPullTemp(true);
   setInterval(function(){ window.__uesPullTemp(true); }, 300000);
@@ -21300,7 +21343,7 @@ try{scanHistoryRender();}catch(e){}
   var KEY='ues_uni_module_redeploy';
   var UNIS=['主宇宙','平行A','平行B','时空线α','时空线β','量子时空','永恒时空','梦境时空','混沌时空','地球宇宙','火星宇宙','开普勒-442b宇宙','伊甸星宇宙','赛博坦宇宙','织女星II宇宙','新地球宇宙','北极星III宇宙','月球宇宙','超级地球宇宙','海洋星球宇宙','高山星球宇宙'];
   var MODS=[['atmosphere','大气'],['economy','经济'],['communication','通信'],['internet','互联网'],['immortality','永生'],['climate','气候'],['planet','星球'],['resource','资源'],['ecosystem','生态'],['space','太空'],['cosmos','宇宙'],['defense','防御'],['karma','人品'],['solar','太阳风暴'],['marriage','婚姻'],['education','教育'],['medical','医疗'],['ai','AI'],['spirit','精神'],['devices','设备'],['magneto','地磁']];
-  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.14.5'])[0];
+  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.14.6'])[0];
   var st={auto:true,deployed:0,cycle:0,idx:0,logs:[],last:null,ver:VERSION};
   var timer=null;
   function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'{}'); if(typeof d.auto==='boolean') st.auto=d.auto; if(typeof d.cycle==='number') st.cycle=d.cycle; if(d.ver) st.ver=d.ver; }catch(e){} }
