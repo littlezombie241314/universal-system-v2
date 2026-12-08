@@ -429,7 +429,7 @@ app.get('/api/state/unpause', (req, res) => { res.set('Cache-Control','no-store,
 app.post('/api/state/unpause', (req, res) => { res.set('Cache-Control','no-store, max-age=0'); res.json(unpauseState()); });
 
 /* ================= 气温自动升温至 40°C（0 自然灾害前提） ================= */
-const TEMP_RAMP = { target: 40, step: 0.2, intervalMs: 2000, gate: '0自然灾害', hold: true };
+const TEMP_RAMP = { target: 40, step: 0.2, intervalMs: 2000, gate: '0自然灾害', hold: false, locked: false, manualRelease: true };
 app.get('/api/climate/temp-ramp', (req, res) => {
   res.set('Cache-Control', 'no-store, max-age=0');
   res.json({
@@ -438,6 +438,8 @@ app.get('/api/climate/temp-ramp', (req, res) => {
     step: TEMP_RAMP.step,
     intervalMs: TEMP_RAMP.intervalMs,
     hold: TEMP_RAMP.hold,
+    locked: TEMP_RAMP.locked,
+    manualRelease: TEMP_RAMP.manualRelease,
     gate: TEMP_RAMP.gate,
     disasterTotal: disasterZeroState().total,
     allowed: disasterZeroState().total === 0,
