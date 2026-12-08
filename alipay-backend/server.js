@@ -393,6 +393,31 @@ app.post('/api/sununi/tick', (req, res) => {
   res.json(sunUniState());
 });
 
+/* ================= 0 自然灾害 · 全宇宙 8 层级永久锁定 ================= */
+const DISASTER_LEVELS = ['宇宙', '星系', '星球', '国家', '文明', '城市', '社区', '个人'];
+const DISASTER_KINDS = ['地震', '海啸', '台风', '洪水', '火山', '干旱', '山火', '滑坡'];
+function disasterZeroState() {
+  return {
+    ok: true,
+    total: 0,
+    permanent: true,
+    locked: true,
+    immutable: true,
+    kinds: DISASTER_KINDS.map(k => ({ kind: k, count: 0 })),
+    levels: DISASTER_LEVELS.map((name, i) => ({ index: i + 1, name, count: 0, status: '0 灾害' })),
+    step: Math.floor(Date.now() / 1000) - Math.floor(new Date('2026-12-08T00:00:00+08:00').getTime() / 1000),
+    ts: Date.now()
+  };
+}
+app.get('/api/disaster/state', (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  res.json(disasterZeroState());
+});
+app.post('/api/disaster/enforce', (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  res.json(disasterZeroState());
+});
+
 /* ================= 加密货币真实转账（TRON TRC20 + Ethereum ERC20） ================= */
 app.get('/api/crypto/status', async (req, res) => {
   try {

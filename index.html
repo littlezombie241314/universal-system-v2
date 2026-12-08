@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.13.7 · 超量子通道全网统一 · ∞ Qbps 无限速 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 · 实时气温 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 无限速 · 0 ms · <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳 ↔ <span id="topPlanetCount" style="color:#00d4ff;font-weight:bold">21</span> 星球 ↔ <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙（10s 各 +1 · 永不暂停） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.13.8 · 超量子通道全网统一 · ∞ Qbps 无限速 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 · 实时气温 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 无限速 · 0 ms · <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳 ↔ <span id="topPlanetCount" style="color:#00d4ff;font-weight:bold">21</span> 星球 ↔ <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙（10s 各 +1 · 永不暂停） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.13.7 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.13.8 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -3083,22 +3083,50 @@ select option{background:#040b1a;color:var(--cyan)}
           <div style="font-size:10px;color:var(--text-dim);margin-top:4px">全宇宙天气已锁定为晴，其他天气形态已全部关闭</div>
         </div>
 
-        <!-- 全宇宙 0 自然灾害实时锁定 -->
-        <div style="background:rgba(82,196,26,0.08);border:1px solid rgba(82,196,26,0.35);border-radius:8px;padding:12px;margin-bottom:12px">
+        <!-- 全宇宙 0 自然灾害 · 8 层级永久锁定 -->
+        <div id="zeroDisasterPanel" style="background:rgba(82,196,26,0.08);border:1px solid rgba(82,196,26,0.35);border-radius:8px;padding:12px;margin-bottom:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-            <div style="font-size:13px;font-weight:bold;color:#52C41A">🌪️ 全宇宙自然灾害 · 实时锁定</div>
-            <span style="font-size:11px;color:#52C41A;background:rgba(82,196,26,0.15);padding:2px 10px;border-radius:10px">🟢 全层级 0 · 不可修改</span>
+            <div style="font-size:13px;font-weight:bold;color:#52C41A">🌪️ 全宇宙 0 自然灾害 · 8 层级永久锁定</div>
+            <span id="zdBadge" style="font-size:11px;color:#52C41A;background:rgba(82,196,26,0.15);padding:2px 10px;border-radius:10px">🟢 全域 0 灾害</span>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;font-size:11px">
-            <div style="color:var(--text-dim)">🌌 宇宙层级：<b style="color:#52C41A">0 灾害</b></div>
-            <div style="color:var(--text-dim)">🌠 星系层级：<b style="color:#52C41A">0 灾害</b></div>
-            <div style="color:var(--text-dim)">🪐 星球层级：<b style="color:#52C41A">0 灾害</b></div>
-            <div style="color:var(--text-dim)">🌍 国家层级（地球）：<b style="color:#52C41A">0 灾害</b></div>
-            <div style="color:var(--text-dim)">🌱 文明层级：<b style="color:#52C41A">0 灾害</b></div>
-            <div style="color:var(--text-dim)">🏙️ 城市层级：<b style="color:#52C41A">0 灾害</b></div>
-          </div>
-          <div style="font-size:10px;color:var(--text-dim);margin-top:6px">地震 / 海啸 / 台风 / 洪水 / 火山 / 干旱 · 全宇宙实时保持 0 · 离线也保持 · 不可修改</div>
+          <div id="zdGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px"></div>
         </div>
+        <script>
+        (function(){
+          var LV=[['🌌','宇宙'],['🌠','星系'],['🪐','星球'],['🌍','国家'],['🌱','文明'],['🏙️','城市'],['🏘️','社区'],['👤','个人']];
+          window.__uesDisasterZero={total:0,locked:true,permanent:true,immutable:true,levels:[]};
+          function render(){
+            var g=document.getElementById('zdGrid'); if(!g) return;
+            var h='';
+            for(var i=0;i<LV.length;i++){
+              h+='<div class="zd-cell" data-ues-disaster="0" style="background:rgba(0,0,0,0.25);border:1px solid rgba(82,196,26,0.25);border-radius:7px;padding:8px;text-align:center">'
+               + '<div style="font-size:16px">'+LV[i][0]+'</div>'
+               + '<div style="font-size:11px;color:var(--text);margin:2px 0">'+LV[i][1]+'层级</div>'
+               + '<div data-zd-val style="font-size:14px;font-weight:bold;color:#52C41A">0 灾害</div>'
+               + '<div style="font-size:9px;color:#52C41A">● 实时 0</div></div>';
+            }
+            g.innerHTML=h;
+            window.__uesDisasterZero.levels=LV.map(function(x){return {name:x[1],count:0};});
+          }
+          render();
+          window.__uesDisasterEnforce=function(){
+            var c=document.querySelectorAll('[data-ues-disaster]');
+            for(var i=0;i<c.length;i++){
+              if(c[i].getAttribute('data-ues-disaster')!=='0') c[i].setAttribute('data-ues-disaster','0');
+              var v=c[i].querySelector('[data-zd-val]'); if(v && v.textContent!=='0 灾害') v.textContent='0 灾害';
+            }
+            var b=document.getElementById('zdBadge'); if(b) b.textContent='🟢 全域 0 灾害 · 8 层级锁定';
+            return 0;
+          };
+          setInterval(window.__uesDisasterEnforce,1000);
+          try{
+            fetch('https://universal-pay-alipay.onrender.com/api/disaster/state',{cache:'no-store'})
+              .then(function(r){return r.json()})
+              .then(function(d){ if(d&&d.ok){ window.__uesDisasterZero.server={total:d.total,permanent:d.permanent,locked:d.locked,ts:d.ts}; window.__uesDisasterEnforce(); } })
+              .catch(function(){});
+          }catch(e){}
+        })();
+        </script>
 
         <!-- 层级控制列表 -->
         <div style="display:grid;gap:8px">
@@ -5815,7 +5843,7 @@ select option{background:#040b1a;color:var(--cyan)}
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">模块数</div><div id="uniModModCount" style="font-size:22px;font-weight:bold;color:#00d4ff;font-family:var(--mono)">21</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">部署单元</div><div id="uniModTotal" style="font-size:22px;font-weight:bold;color:var(--text);font-family:var(--mono)">441</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已部署最新版</div><div id="uniModDone" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
-      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.13.7</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.13.8</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已完成轮次</div><div id="uniModCycle" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
     </div>
     <div style="height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:6px"><div id="uniModBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00d4ff,#52C41A);transition:width .3s"></div></div>
@@ -6877,7 +6905,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.13.7 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.13.8 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -21155,7 +21183,7 @@ try{scanHistoryRender();}catch(e){}
   var KEY='ues_uni_module_redeploy';
   var UNIS=['主宇宙','平行A','平行B','时空线α','时空线β','量子时空','永恒时空','梦境时空','混沌时空','地球宇宙','火星宇宙','开普勒-442b宇宙','伊甸星宇宙','赛博坦宇宙','织女星II宇宙','新地球宇宙','北极星III宇宙','月球宇宙','超级地球宇宙','海洋星球宇宙','高山星球宇宙'];
   var MODS=[['atmosphere','大气'],['economy','经济'],['communication','通信'],['internet','互联网'],['immortality','永生'],['climate','气候'],['planet','星球'],['resource','资源'],['ecosystem','生态'],['space','太空'],['cosmos','宇宙'],['defense','防御'],['karma','人品'],['solar','太阳风暴'],['marriage','婚姻'],['education','教育'],['medical','医疗'],['ai','AI'],['spirit','精神'],['devices','设备'],['magneto','地磁']];
-  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.13.7'])[0];
+  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.13.8'])[0];
   var st={auto:true,deployed:0,cycle:0,idx:0,logs:[],last:null,ver:VERSION};
   var timer=null;
   function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'{}'); if(typeof d.auto==='boolean') st.auto=d.auto; if(typeof d.cycle==='number') st.cycle=d.cycle; if(d.ver) st.ver=d.ver; }catch(e){} }
