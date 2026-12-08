@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.12.7 · 超量子通道全网统一 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 50°C · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.12.8 · 超量子通道全网统一 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 50°C · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.7 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.8 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -2759,6 +2759,50 @@ select option{background:#040b1a;color:var(--cyan)}
 
   <!-- CLIMATE -->
   <div class="section" id="sec-climate"><div class="grid">
+
+<!-- ☀️ 太阳数量 · 🌌 宇宙数量 · 1:1 同步扩容 -->
+<div class="panel wide" style="background:linear-gradient(135deg,rgba(250,204,21,0.13),rgba(139,92,246,0.08));border:1px solid rgba(250,204,21,0.4)">
+  <div class="panel-hdr"><div class="panel-title"><span class="ico">☀️</span>太阳数量 · 宇宙数量 · 1:1 同步扩容</div><div class="panel-badge" id="sunUniBadge" style="background:rgba(82,196,26,0.2);color:#52C41A">✓ 同步中</div></div>
+  <div style="padding:14px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px">
+      <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(139,92,246,0.35);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:22px">🌌</div>
+        <div id="sunUniCount" style="font-size:30px;font-weight:bold;color:#C4B5FD;font-family:var(--mono);line-height:1.1">21</div>
+        <div style="font-size:10px;color:var(--text-dim)">宇宙总数</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(250,204,21,0.35);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:22px">☀️</div>
+        <div id="sunUniSunCount" style="font-size:30px;font-weight:bold;color:#FACC15;font-family:var(--mono);line-height:1.1">21</div>
+        <div style="font-size:10px;color:var(--text-dim)">太阳总数</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(0,255,157,0.3);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:22px">⚖️</div>
+        <div id="sunUniDiff" style="font-size:24px;font-weight:bold;color:#52C41A;font-family:var(--mono);line-height:1.2">0</div>
+        <div style="font-size:10px;color:var(--text-dim)">同步差值（颗）</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;font-size:11px;margin-bottom:12px">
+      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">每宇宙主恒星<br><b style="color:#FACC15">1 颗 ☀️</b></div>
+      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">恒星系总量<br><b id="sunUniSystems" style="color:#52C41A">21 个</b></div>
+      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">同步扩容次数<br><b id="sunUniOps" style="color:var(--cyan)">0</b></div>
+      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">最近扩容<br><b id="sunUniLast" style="color:var(--text-dim)">—</b></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;background:rgba(0,0,0,0.22);border-radius:8px;padding:8px 12px">
+      <span style="font-size:12px;font-weight:bold;color:#FACC15">🤖 自动同步扩容</span>
+      <span id="sunUniAutoInfo" style="font-size:11px;color:#52C41A;font-family:var(--mono)">运行中 · 每 10 秒 +1 宇宙 +1 太阳</span>
+      <span id="sunUniSource" style="font-size:11px;color:#52C41A">🌐 全网统一计数</span>
+      <span id="sunUniCountdown" style="font-size:11px;color:var(--cyan);font-family:var(--mono)">下次 —s</span>
+      <button id="sunUniAutoBtn" onclick="sunUniToggleAuto()" style="padding:5px 12px;background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.4);color:#00d4ff;border-radius:6px;font-size:11px;cursor:pointer">⏸️ 暂停</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">
+      <button onclick="sunUniExpand(1)" style="padding:8px 18px;background:linear-gradient(135deg,#FACC15,#F97316);border:none;border-radius:8px;color:#1a1a1a;font-size:12px;font-weight:bold;cursor:pointer">+1 宇宙 +1 太阳</button>
+      <button onclick="sunUniExpand(10)" style="padding:8px 18px;background:rgba(250,204,21,0.16);border:1px solid rgba(250,204,21,0.5);color:#FACC15;border-radius:8px;font-size:12px;cursor:pointer">+10 同步扩容</button>
+      <button onclick="sunUniExpand(100)" style="padding:8px 18px;background:rgba(250,204,21,0.16);border:1px solid rgba(250,204,21,0.5);color:#FACC15;border-radius:8px;font-size:12px;cursor:pointer">+100 同步扩容</button>
+      <button onclick="sunUniReset()" style="padding:8px 14px;background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.4);color:#00d4ff;border-radius:8px;font-size:12px;cursor:pointer">复原 21 宇宙 / 21 太阳</button>
+    </div>
+    <div id="sunUniLog" style="max-height:60px;overflow-y:auto;background:rgba(0,0,0,0.3);border-radius:6px;padding:6px;font-size:10px;font-family:monospace"></div>
+  </div>
+</div>
 
 <!-- 🌡️ 全宇宙层级 · 天气全覆盖 -->
 <div class="panel wide"><div class="panel-hdr"><div class="panel-title"><span class="ico">🌡️</span>全宇宙层级 · 天气全覆盖</div><div class="panel-badge" style="background:rgba(82,196,26,0.2);color:#52C41A">所有层级生效</div></div>
@@ -4090,49 +4134,7 @@ select option{background:#040b1a;color:var(--cyan)}
 
 <div class="section" id="sec-cosmos"><div class="grid">
 
-<!-- ☀️ 太阳数量 · 🌌 宇宙数量 · 1:1 同步扩容 -->
-<div class="panel wide" style="background:linear-gradient(135deg,rgba(250,204,21,0.13),rgba(139,92,246,0.08));border:1px solid rgba(250,204,21,0.4)">
-  <div class="panel-hdr"><div class="panel-title"><span class="ico">☀️</span>太阳数量 · 宇宙数量 · 1:1 同步扩容</div><div class="panel-badge" id="sunUniBadge" style="background:rgba(82,196,26,0.2);color:#52C41A">✓ 同步中</div></div>
-  <div style="padding:14px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px">
-      <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(139,92,246,0.35);border-radius:8px;padding:12px;text-align:center">
-        <div style="font-size:22px">🌌</div>
-        <div id="sunUniCount" style="font-size:30px;font-weight:bold;color:#C4B5FD;font-family:var(--mono);line-height:1.1">21</div>
-        <div style="font-size:10px;color:var(--text-dim)">宇宙总数</div>
-      </div>
-      <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(250,204,21,0.35);border-radius:8px;padding:12px;text-align:center">
-        <div style="font-size:22px">☀️</div>
-        <div id="sunUniSunCount" style="font-size:30px;font-weight:bold;color:#FACC15;font-family:var(--mono);line-height:1.1">21</div>
-        <div style="font-size:10px;color:var(--text-dim)">太阳总数</div>
-      </div>
-      <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(0,255,157,0.3);border-radius:8px;padding:12px;text-align:center">
-        <div style="font-size:22px">⚖️</div>
-        <div id="sunUniDiff" style="font-size:24px;font-weight:bold;color:#52C41A;font-family:var(--mono);line-height:1.2">0</div>
-        <div style="font-size:10px;color:var(--text-dim)">同步差值（颗）</div>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;font-size:11px;margin-bottom:12px">
-      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">每宇宙主恒星<br><b style="color:#FACC15">1 颗 ☀️</b></div>
-      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">恒星系总量<br><b id="sunUniSystems" style="color:#52C41A">21 个</b></div>
-      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">同步扩容次数<br><b id="sunUniOps" style="color:var(--cyan)">0</b></div>
-      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">最近扩容<br><b id="sunUniLast" style="color:var(--text-dim)">—</b></div>
-    </div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;background:rgba(0,0,0,0.22);border-radius:8px;padding:8px 12px">
-      <span style="font-size:12px;font-weight:bold;color:#FACC15">🤖 自动同步扩容</span>
-      <span id="sunUniAutoInfo" style="font-size:11px;color:#52C41A;font-family:var(--mono)">运行中 · 每 10 秒 +1 宇宙 +1 太阳</span>
-      <span id="sunUniSource" style="font-size:11px;color:#52C41A">🌐 全网统一计数</span>
-      <span id="sunUniCountdown" style="font-size:11px;color:var(--cyan);font-family:var(--mono)">下次 —s</span>
-      <button id="sunUniAutoBtn" onclick="sunUniToggleAuto()" style="padding:5px 12px;background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.4);color:#00d4ff;border-radius:6px;font-size:11px;cursor:pointer">⏸️ 暂停</button>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">
-      <button onclick="sunUniExpand(1)" style="padding:8px 18px;background:linear-gradient(135deg,#FACC15,#F97316);border:none;border-radius:8px;color:#1a1a1a;font-size:12px;font-weight:bold;cursor:pointer">+1 宇宙 +1 太阳</button>
-      <button onclick="sunUniExpand(10)" style="padding:8px 18px;background:rgba(250,204,21,0.16);border:1px solid rgba(250,204,21,0.5);color:#FACC15;border-radius:8px;font-size:12px;cursor:pointer">+10 同步扩容</button>
-      <button onclick="sunUniExpand(100)" style="padding:8px 18px;background:rgba(250,204,21,0.16);border:1px solid rgba(250,204,21,0.5);color:#FACC15;border-radius:8px;font-size:12px;cursor:pointer">+100 同步扩容</button>
-      <button onclick="sunUniReset()" style="padding:8px 14px;background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.4);color:#00d4ff;border-radius:8px;font-size:12px;cursor:pointer">复原 21 宇宙 / 21 太阳</button>
-    </div>
-    <div id="sunUniLog" style="max-height:60px;overflow-y:auto;background:rgba(0,0,0,0.3);border-radius:6px;padding:6px;font-size:10px;font-family:monospace"></div>
-  </div>
-</div>
+
 
 <!-- ⚡ 全宇宙娱乐中心 · 超量子加密通道横幅 -->
 <div class="panel wide" style="background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(6,182,212,0.08));border:1px solid rgba(139,92,246,0.4)">
@@ -5757,7 +5759,7 @@ select option{background:#040b1a;color:var(--cyan)}
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">模块数</div><div id="uniModModCount" style="font-size:22px;font-weight:bold;color:#00d4ff;font-family:var(--mono)">21</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">部署单元</div><div id="uniModTotal" style="font-size:22px;font-weight:bold;color:var(--text);font-family:var(--mono)">441</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已部署最新版</div><div id="uniModDone" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
-      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.12.7</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.12.8</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已完成轮次</div><div id="uniModCycle" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
     </div>
     <div style="height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:6px"><div id="uniModBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00d4ff,#52C41A);transition:width .3s"></div></div>
@@ -6819,7 +6821,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.7 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.8 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -21017,7 +21019,7 @@ try{scanHistoryRender();}catch(e){}
   var KEY='ues_uni_module_redeploy';
   var UNIS=['主宇宙','平行A','平行B','时空线α','时空线β','量子时空','永恒时空','梦境时空','混沌时空','地球宇宙','火星宇宙','开普勒-442b宇宙','伊甸星宇宙','赛博坦宇宙','织女星II宇宙','新地球宇宙','北极星III宇宙','月球宇宙','超级地球宇宙','海洋星球宇宙','高山星球宇宙'];
   var MODS=[['atmosphere','大气'],['economy','经济'],['communication','通信'],['internet','互联网'],['immortality','永生'],['climate','气候'],['planet','星球'],['resource','资源'],['ecosystem','生态'],['space','太空'],['cosmos','宇宙'],['defense','防御'],['karma','人品'],['solar','太阳风暴'],['marriage','婚姻'],['education','教育'],['medical','医疗'],['ai','AI'],['spirit','精神'],['devices','设备'],['magneto','地磁']];
-  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.12.7'])[0];
+  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.12.8'])[0];
   var st={auto:true,deployed:0,cycle:0,idx:0,logs:[],last:null,ver:VERSION};
   var timer=null;
   function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'{}'); if(typeof d.auto==='boolean') st.auto=d.auto; if(typeof d.cycle==='number') st.cycle=d.cycle; if(d.ver) st.ver=d.ver; }catch(e){} }
