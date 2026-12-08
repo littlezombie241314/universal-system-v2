@@ -789,5 +789,68 @@ app.post('/api/deploy/trigger', async (req, res) => {
   });
 });
 
+
+/* ================= 每个宇宙 · 实时温度（独立取数） ================= */
+const UNIVERSE_WEATHER = [
+  ['主宇宙', '西安', 34.3416, 108.9398], ['平行A', '北京', 39.9042, 116.4074],
+  ['平行B', '上海', 31.2304, 121.4737], ['时空线α', '广州', 23.1291, 113.2644],
+  ['时空线β', '成都', 30.5728, 104.0668], ['量子时空', '哈尔滨', 45.8038, 126.5350],
+  ['永恒时空', '乌鲁木齐', 43.8256, 87.6169], ['梦境时空', '拉萨', 29.6520, 91.1721],
+  ['混沌时空', '昆明', 25.0389, 102.7183], ['地球宇宙', '三亚', 18.2528, 109.5119],
+  ['火星宇宙', '东京', 35.6762, 139.6503], ['开普勒-442b宇宙', '新加坡', 1.3521, 103.8198],
+  ['伊甸星宇宙', '迪拜', 25.2048, 55.2708], ['赛博坦宇宙', '莫斯科', 55.7558, 37.6173],
+  ['织女星II宇宙', '伦敦', 51.5074, -0.1278], ['新地球宇宙', '巴黎', 48.8566, 2.3522],
+  ['北极星III宇宙', '纽约', 40.7128, -74.0060], ['仙女座宇宙', '洛杉矶', 34.0522, -118.2437],
+  ['猎户座宇宙', '悉尼', -33.8688, 151.2093], ['天狼星宇宙', '开罗', 30.0444, 31.2357],
+  ['室女座宇宙', '圣保罗', -23.5505, -46.6333]
+];
+let _uniWeatherCache = { ts: 0, data: null };
+
+async function fetchUniWeather(u) {
+  const [name, city, lat, lon] = u;
+  const t0 = Date.now();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 9000);
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code&timezone=auto`;
+    const r = await fetch(url, { signal: ctrl.signal });
+    const d = await r.json();
+    const c = d.current || {};
+    return {
+      universe: name, city, lat, lon,
+      temp: (typeof c.temperature_2m === 'number') ? c.temperature_2m : null,
+      feels: (typeof c.apparent_temperature === 'number') ? c.apparent_temperature : null,
+      code: (typeof c.weather_code === 'number') ? c.weather_code : null,
+      ok: typeof c.temperature_2m === 'number', ms: Date.now() - t0
+    };
+  } catch (e) {
+    return { universe: name, city, lat, lon, temp: null, feels: null, code: null, ok: false, ms: Date.now() - t0, error: (e && e.name === 'AbortError') ? 'timeout' : String(e && e.message || e).slice(0, 60) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+app.get('/api/weather/universes', async (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  try {
+    const now = Date.now();
+    if (req.query.refresh !== '1' && _uniWeatherCache.data && now - _uniWeatherCache.ts < 60000) {
+      return res.json(_uniWeatherCache.data);
+    }
+    const list = await Promise.all(UNIVERSE_WEATHER.map(fetchUniWeather));
+    const ok = list.filter(x => x.ok);
+    const data = {
+      success: true, module: 'universe-weather', source: 'open-meteo',
+      count: list.length, okCount: ok.length,
+      avgTemp: ok.length ? Number((ok.reduce((a, b) => a + b.temp, 0) / ok.length).toFixed(1)) : null,
+      universes: list, ts: now
+    };
+    _uniWeatherCache = { ts: now, data };
+    res.json(data);
+  } catch (e) {
+    res.status(500).json({ success: false, msg: String(e.message || e) });
+  }
+});
+
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => console.log('[真实支付宝后端] 运行于 :' + PORT + ' · 模式=' + MODE + ' · configured=' + cfgOk()));
