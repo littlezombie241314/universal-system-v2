@@ -413,6 +413,24 @@ app.get('/api/disaster/state', (req, res) => {
   res.set('Cache-Control', 'no-store, max-age=0');
   res.json(disasterZeroState());
 });
+/* ================= 全宇宙居住空间 · 取消温度锁定 · 自动升温 40°C ================= */
+const LIVING_TEMP = { target: 40, locked: false, stepPerSec: 0.2, rooms: ['客厅','卧室','厨房','书房','办公室','公司工位','教室','医院','工厂','商场','数据中心'] };
+app.get('/api/living/temp', (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  res.json({
+    ok: true,
+    target: LIVING_TEMP.target,
+    locked: LIVING_TEMP.locked,
+    stepPerSec: LIVING_TEMP.stepPerSec,
+    manualPerRoom: true,
+    rooms: LIVING_TEMP.rooms.map(n => ({ name: n, target: LIVING_TEMP.target, locked: false })),
+    gate: '0自然灾害',
+    disasterTotal: disasterZeroState().total,
+    allowed: disasterZeroState().total === 0,
+    ts: Date.now()
+  });
+});
+
 /* ================= 全域取消暂停 · 所有自动系统常驻运行 ================= */
 const RUNNING_SYSTEMS = ['薪资发放','全球债务清零','黑户信用修复','债务代存','灭绝物种自动复活','自动同步部署','设备自动更新','宇宙×模块自动重部署','企业级发放','气温自动升温','太阳宇宙星球自动+1','0自然灾害锁定'];
 function unpauseState() {
