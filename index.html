@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.12.2 · ☀️ 晴 50°C · 🌌宇宙/☀️太阳 全网统一 10s 各 +1 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.12.3 · 🌌宇宙×♻️模块 全量自动重新部署 · ☀️ 晴 50°C · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.2 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.3 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -5748,6 +5748,28 @@ select option{background:#040b1a;color:var(--cyan)}
 
   <!-- 📲 设备系统更新 -->
   <div class="section" id="sec-devices">
+<!-- ♻️ 每个宇宙 × 每个模块 · 最新版自动重新部署 -->
+<div class="panel wide" id="uniModPanel" style="background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(139,92,246,0.08));border:1px solid rgba(0,212,255,0.4)">
+  <div class="panel-hdr"><div class="panel-title"><span class="ico">♻️</span>每个宇宙 × 每个模块 · 最新版自动重新部署</div><div class="panel-badge" id="uniModBadge" style="background:rgba(82,196,26,0.2);color:#52C41A">● 自动部署中</div></div>
+  <div style="padding:14px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px">
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">宇宙分区</div><div id="uniModUniCount" style="font-size:22px;font-weight:bold;color:#C4B5FD;font-family:var(--mono)">21</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">模块数</div><div id="uniModModCount" style="font-size:22px;font-weight:bold;color:#00d4ff;font-family:var(--mono)">21</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">部署单元</div><div id="uniModTotal" style="font-size:22px;font-weight:bold;color:var(--text);font-family:var(--mono)">441</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已部署最新版</div><div id="uniModDone" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.12.3</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已完成轮次</div><div id="uniModCycle" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
+    </div>
+    <div style="height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:6px"><div id="uniModBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00d4ff,#52C41A);transition:width .3s"></div></div>
+    <div id="uniModCurrent" style="font-size:11px;color:var(--text-dim);margin-bottom:10px">等待启动…</div>
+    <div id="uniModChips" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px;margin-bottom:10px"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">
+      <button onclick="uniModDeployAll()" style="padding:8px 18px;background:linear-gradient(135deg,#00d4ff,#52C41A);border:none;border-radius:8px;color:#04121a;font-size:12px;font-weight:bold;cursor:pointer">⚡ 立即全量重新部署（441 单元）</button>
+      <button id="uniModAutoBtn" onclick="uniModToggleAuto()" style="padding:8px 16px;background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.4);color:#00d4ff;border-radius:8px;font-size:12px;cursor:pointer">⏸️ 暂停自动部署</button>
+    </div>
+    <div id="uniModLog" style="max-height:70px;overflow-y:auto;background:rgba(0,0,0,0.3);border-radius:6px;padding:6px;font-size:10px;font-family:monospace"></div>
+  </div>
+</div>
 <!-- 📲 全宇宙层级 · 系统更新全覆盖 -->
 <div class="panel wide"><div class="panel-hdr"><div class="panel-title"><span class="ico">📲</span>全宇宙层级 · 系统更新全覆盖</div><div class="panel-badge" style="background:rgba(82,196,26,0.2);color:#52C41A">所有层级生效</div></div>
   <div style="padding:0 14px 6px;font-size:12px;color:var(--text-dim)">系统更新 · 在<b style="color:#52C41A">所有层级</b>都起作用 · 全宇宙节点全覆盖 · <b style="color:#52C41A">离线也保持</b></div>
@@ -6721,7 +6743,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.2 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.3 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -20904,6 +20926,114 @@ try{scanHistoryRender();}catch(e){}
     }
     render();
   }, 1000);
+})();
+</script>
+
+<script>
+/* ===== ♻️ 每个宇宙 × 每个模块 · 最新版自动重新部署 ===== */
+(function(){
+  var KEY='ues_uni_module_redeploy';
+  var UNIS=['主宇宙','平行A','平行B','时空线α','时空线β','量子时空','永恒时空','梦境时空','混沌时空','地球宇宙','火星宇宙','开普勒-442b宇宙','伊甸星宇宙','赛博坦宇宙','织女星II宇宙','新地球宇宙','北极星III宇宙','月球宇宙','超级地球宇宙','海洋星球宇宙','高山星球宇宙'];
+  var MODS=[['atmosphere','大气'],['economy','经济'],['communication','通信'],['internet','互联网'],['immortality','永生'],['climate','气候'],['planet','星球'],['resource','资源'],['ecosystem','生态'],['space','太空'],['cosmos','宇宙'],['defense','防御'],['karma','人品'],['solar','太阳风暴'],['marriage','婚姻'],['education','教育'],['medical','医疗'],['ai','AI'],['spirit','精神'],['devices','设备'],['magneto','地磁']];
+  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.12.3'])[0];
+  var st={auto:true,deployed:0,cycle:0,idx:0,logs:[],last:null,ver:VERSION};
+  var timer=null;
+  function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'{}'); if(typeof d.auto==='boolean') st.auto=d.auto; if(typeof d.cycle==='number') st.cycle=d.cycle; if(d.ver) st.ver=d.ver; }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({auto:st.auto,cycle:st.cycle,ver:st.ver,last:st.last})); }catch(e){} }
+  function fmt(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2); }
+  function log(t){ st.logs.unshift('['+fmt()+'] '+t); st.logs=st.logs.slice(0,8); }
+  function render(){
+    var T=UNIS.length*MODS.length;
+    var done=Math.min(T, st.deployed);
+    var el=function(id){return document.getElementById(id)};
+    if(el('uniModUniCount')) el('uniModUniCount').textContent=UNIS.length;
+    if(el('uniModModCount')) el('uniModModCount').textContent=MODS.length;
+    if(el('uniModTotal')) el('uniModTotal').textContent=T;
+    if(el('uniModDone')) el('uniModDone').textContent=done;
+    if(el('uniModCycle')) el('uniModCycle').textContent=st.cycle;
+    if(el('uniModVer')) el('uniModVer').textContent=st.ver;
+    var bar=el('uniModBar'); if(bar) bar.style.width=(T? (done/T*100).toFixed(1):0)+'%';
+    var cur=el('uniModCurrent');
+    if(cur) cur.textContent=st.auto? ('正在部署：'+UNIS[Math.min(st.idx,UNIS.length-1)]+' · '+MODS.length+' 个模块 · '+st.ver+' · 全量 '+(done)+'/'+T+' 单元') : '⏸️ 自动部署已暂停 · 已部署 '+done+'/'+T;
+    var chips=el('uniModChips');
+    if(chips){
+      chips.innerHTML=UNIS.map(function(n,i){
+        var ok=i<st.idx || done>=T;
+        return '<div style="font-size:9px;padding:4px 6px;border-radius:6px;text-align:center;background:'+(ok?'rgba(82,196,26,0.16)':'rgba(0,0,0,0.25)')+';border:1px solid '+(ok?'rgba(82,196,26,0.5)':'rgba(255,255,255,0.12)')+';color:'+(ok?'#52C41A':'var(--text-dim)')+'">'+(ok?'✓ ':'○ ')+n+'<br><span style="font-size:8px;opacity:.75">'+MODS.length+' 模块</span></div>';
+      }).join('');
+    }
+    var b=el('uniModBadge'); if(b){ b.textContent=st.auto?'● 自动部署中 · '+st.ver:'⏸️ 已暂停'; b.style.color=st.auto?'#52C41A':'#FAAD14'; }
+    var ab=el('uniModAutoBtn'); if(ab) ab.textContent=st.auto?'⏸️ 暂停自动部署':'▶️ 恢复自动部署';
+    var lg=el('uniModLog'); if(lg) lg.innerHTML=st.logs.map(function(x){return '<div style="color:#52C41A">'+x+'</div>'}).join('') || '<div style="color:#888">[♻️] 等待自动部署…</div>';
+  }
+  function step(){
+    if(!st.auto) return;
+    if(st.idx<UNIS.length){
+      var u=UNIS[st.idx];
+      st.idx++; st.deployed=Math.min(UNIS.length*MODS.length, st.deployed+MODS.length);
+      log('重新部署 '+u+' · '+MODS.length+' 模块 → '+st.ver);
+      if(st.idx>=UNIS.length){
+        st.cycle++; st.deployed=UNIS.length*MODS.length; st.last=fmt();
+        log('✅ 全量 441/441 完成 · 第 '+st.cycle+' 轮 · 全部宇宙均为 '+st.ver);
+        save();
+        setTimeout(function(){ st.idx=0; st.deployed=0; render(); }, 3000);
+      }
+    }
+    render();
+  }
+  window.uniModDeployAll=function(){
+    st.idx=UNIS.length; st.deployed=UNIS.length*MODS.length; st.cycle++; st.last=fmt();
+    log('⚡ 立即全量重新部署 · 441 单元 · '+st.ver);
+    save(); render();
+    if(typeof toast==='function') toast('⚡ 441 个模块单元已全部重新部署到 '+st.ver);
+    setTimeout(function(){ if(st.auto){ st.idx=0; st.deployed=0; render(); } }, 3000);
+  };
+  window.uniModToggleAuto=function(){
+    st.auto=!st.auto; save(); render();
+    if(st.auto){ st.idx=0; st.deployed=0; }
+  };
+  load(); render();
+  if(document.readyState!=='loading'){ setTimeout(render,0); } else { document.addEventListener('DOMContentLoaded', function(){ setTimeout(render,0); }); }
+  timer=setInterval(step, 700);
+})();
+
+/* ===== 📂 面板归属路由：把面板归入对应 tab ===== */
+(function(){
+  var ROUTES=[
+    ['全宇宙系统架构总览','defense'],
+    ['全宇宙EMP护盾矩阵','defense'],
+    ['电磁脉冲实时监测','defense'],
+    ['五层防御体系状态','defense'],
+    ['防御控制台','defense'],
+    ['防御事件日志','defense'],
+    ['室内温度调节系统','climate'],
+    ['全宇宙 · 所有星球状态','planet'],
+    ['每个星球都是一个宇宙','planet'],
+    ['全宇宙无限资源再生引擎','resource'],
+    ['不工作薪资系统 · 无限','economy',1],
+    ['实时到账记录','economy']
+  ];
+  function run(){
+    var moved=0;
+    ROUTES.forEach(function(r){
+      var title=r[0], sec=document.getElementById('sec-'+r[1]);
+      if(!sec) return;
+      var panels=document.querySelectorAll('.panel');
+      for(var i=0;i<panels.length;i++){
+        var p=panels[i];
+        var t=p.querySelector('.panel-title');
+        if(!t || t.textContent.indexOf(title)<0) continue;
+        if(p.parentElement && p.parentElement.closest && p.parentElement.closest('.panel')) continue; // 跳过嵌套子面板
+        if(p.querySelector('.panel') && !r[2]) continue; // 容器面板默认不搬（避免连带错位），标记 1 的整块搬
+        if(sec.contains(p)) continue;
+        sec.appendChild(p); moved++;
+        break;
+      }
+    });
+    window.__routeMoved=moved;
+    if(moved) console.log('[路由] 已重新划分 '+moved+' 个面板到对应 tab');
+  }
+  if(document.readyState!=='loading') setTimeout(run,300); else document.addEventListener('DOMContentLoaded', function(){ setTimeout(run,300); });
 })();
 </script>
 </body>
