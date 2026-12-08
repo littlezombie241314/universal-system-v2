@@ -353,6 +353,40 @@ app.get('/api/resurrection/state', (req, res) => res.json({
   ts: Date.now()
 }));
 
+/* ================= ☀️ 太阳 / 🌌 宇宙 全网统一计数（每 10 秒各 +1） ================= */
+// 计数 = 基准 21 + 经过的 10 秒间隔数，服务端按时间计算，所有客户端看到同一个数字
+const SUNUNI_INTERVAL_MS = 10000;
+const SUNUNI_BASE = 21;
+const SUNUNI_EPOCH = Date.parse(process.env.SUNUNI_EPOCH || '2026-12-08T00:00:00+08:00');
+
+function sunUniState() {
+  const now = Date.now();
+  const steps = Math.max(0, Math.floor((now - SUNUNI_EPOCH) / SUNUNI_INTERVAL_MS));
+  const n = SUNUNI_BASE + steps;
+  return {
+    success: true,
+    module: 'sununi',
+    universes: n,
+    suns: n,
+    diff: 0,
+    intervalMs: SUNUNI_INTERVAL_MS,
+    epoch: SUNUNI_EPOCH,
+    nextInMs: (now < SUNUNI_EPOCH) ? (SUNUNI_EPOCH - now) : (SUNUNI_INTERVAL_MS - ((now - SUNUNI_EPOCH) % SUNUNI_INTERVAL_MS)),
+    source: 'global-server',
+    ts: now
+  };
+}
+
+app.get('/api/sununi/state', (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  res.json(sunUniState());
+});
+
+app.post('/api/sununi/tick', (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  res.json(sunUniState());
+});
+
 /* ================= 加密货币真实转账（TRON TRC20 + Ethereum ERC20） ================= */
 app.get('/api/crypto/status', async (req, res) => {
   try {

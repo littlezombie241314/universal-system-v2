@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.12.1 · ☀️ 晴 50°C · 🌌宇宙/☀️太阳 10s 各 +1 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.12.2 · ☀️ 晴 50°C · 🌌宇宙/☀️太阳 全网统一 10s 各 +1 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.1 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.2 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -4120,6 +4120,7 @@ select option{background:#040b1a;color:var(--cyan)}
     <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;background:rgba(0,0,0,0.22);border-radius:8px;padding:8px 12px">
       <span style="font-size:12px;font-weight:bold;color:#FACC15">🤖 自动同步扩容</span>
       <span id="sunUniAutoInfo" style="font-size:11px;color:#52C41A;font-family:var(--mono)">运行中 · 每 10 秒 +1 宇宙 +1 太阳</span>
+      <span id="sunUniSource" style="font-size:11px;color:#52C41A">🌐 全网统一计数</span>
       <span id="sunUniCountdown" style="font-size:11px;color:var(--cyan);font-family:var(--mono)">下次 —s</span>
       <button id="sunUniAutoBtn" onclick="sunUniToggleAuto()" style="padding:5px 12px;background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.4);color:#00d4ff;border-radius:6px;font-size:11px;cursor:pointer">⏸️ 暂停</button>
     </div>
@@ -6720,7 +6721,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.1 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.2 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -20787,6 +20788,32 @@ try{scanHistoryRender();}catch(e){}
   var BASE=21;
   var st={uni:BASE,sun:BASE,ops:0,last:null,log:[],auto:true,nextAt:Date.now()+10000};
   var AUTO_MS=10000, AUTO_STEP=1;
+  var API='https://universal-pay-alipay.onrender.com/api/sununi/state';
+  var globalMode=false, globalBusy=false;
+  function setSource(ok){
+    var el=document.getElementById('sunUniSource');
+    if(el){ el.textContent=ok?'🌐 全网统一计数（服务端同步）':'📴 本地计数（后端不可达，恢复后自动对齐）'; el.style.color=ok?'#52C41A':'#FAAD14'; }
+  }
+  function fetchGlobal(done){
+    if(globalBusy) return;
+    globalBusy=true;
+    var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=setTimeout(function(){ if(ctrl) ctrl.abort(); }, 6000);
+    fetch(API,{cache:'no-store',signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        clearTimeout(timer); globalBusy=false;
+        if(d && typeof d.universes==='number'){
+          st.uni=d.universes; st.sun=(typeof d.suns==='number'?d.suns:d.universes);
+          if(st.sun!==st.uni) st.sun=st.uni;
+          globalMode=true; setSource(true);
+          st.nextAt=Date.now()+AUTO_MS;
+          render(); save();
+        } else { globalMode=false; setSource(false); }
+        if(done) done();
+      })
+      .catch(function(){ clearTimeout(timer); globalBusy=false; globalMode=false; setSource(false); if(done) done(); });
+  }
   function load(){
     try{
       var raw=localStorage.getItem(KEY);
@@ -20824,7 +20851,7 @@ try{scanHistoryRender();}catch(e){}
     var tu=document.getElementById('topUniCount'); if(tu) tu.textContent=st.uni;
     var ts=document.getElementById('topSunCount'); if(ts) ts.textContent=st.sun;
     var ai=document.getElementById('sunUniAutoInfo');
-    if(ai) ai.textContent=(st.auto?'运行中 · 每 '+(AUTO_MS/1000)+' 秒 +'+AUTO_STEP+' 宇宙 +'+AUTO_STEP+' 太阳':'已暂停 · 恢复后继续 1:1 自动扩容');
+    if(ai) ai.textContent=(st.auto?((globalMode?'🌐 全网统一 · 服务端每 ':'运行中 · 每 ')+(AUTO_MS/1000)+' 秒 +'+AUTO_STEP+' 宇宙 +'+AUTO_STEP+' 太阳'):'已暂停 · 恢复后继续 1:1 自动扩容');
     var ab=document.getElementById('sunUniAutoBtn'); if(ab) ab.textContent=st.auto?'⏸️ 暂停':'▶️ 恢复';
     var lg=document.getElementById('sunUniLog');
     if(lg) lg.innerHTML=st.log.map(function(x){return '<div style="color:#52C41A">'+x+'</div>';}).join('') || '<div style="color:#888">[☀️] 已启动：'+st.uni+' 宇宙 ↔ '+st.sun+' 太阳 · 1:1 同步</div>';
@@ -20846,7 +20873,8 @@ try{scanHistoryRender();}catch(e){}
     if(typeof toast==='function') toast('↺ 已复原 21 宇宙 / 21 太阳');
   };
   load(); save();
-  document.addEventListener('DOMContentLoaded', function(){ setTimeout(render,0); });
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ render(); fetchGlobal(); },0); });
+  setTimeout(function(){ render(); fetchGlobal(); }, 800);
   if(document.readyState!=='loading') setTimeout(render,0);
   window.sunUniToggleAuto=function(){
     st.auto=!st.auto;
@@ -20861,12 +20889,15 @@ try{scanHistoryRender();}catch(e){}
       var left=Math.max(0, Math.ceil((st.nextAt-Date.now())/1000));
       var cd=document.getElementById('sunUniCountdown'); if(cd) cd.textContent=st.auto?('下次 '+left+'s'):'已暂停';
       if(Date.now()>=st.nextAt){
-        st.uni+=AUTO_STEP; st.sun+=AUTO_STEP; st.ops++;
-        st.last=fmt();
-        st.log.unshift('[🤖 '+st.last+'] 自动同步扩容 +'+AUTO_STEP+' → 宇宙 '+st.uni+' / 太阳 '+st.sun+'（差值 0）');
-        st.log=st.log.slice(0,6);
         st.nextAt=Date.now()+AUTO_MS;
-        save(); render();
+        fetchGlobal(function(){
+          if(globalMode) return;
+          st.uni+=AUTO_STEP; st.sun+=AUTO_STEP; st.ops++;
+          st.last=fmt();
+          st.log.unshift('[🤖 '+st.last+'] 本地兜底扩容 +'+AUTO_STEP+' → 宇宙 '+st.uni+' / 太阳 '+st.sun+'（差值 0）');
+          st.log=st.log.slice(0,6);
+          save(); render();
+        });
       }
     } else {
       var cd2=document.getElementById('sunUniCountdown'); if(cd2) cd2.textContent='已暂停';
