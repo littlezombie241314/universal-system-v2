@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.12.6 · 超量子通道全网统一 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 50°C · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.12.7 · 超量子通道全网统一 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 50°C · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.6 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.7 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -5757,7 +5757,7 @@ select option{background:#040b1a;color:var(--cyan)}
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">模块数</div><div id="uniModModCount" style="font-size:22px;font-weight:bold;color:#00d4ff;font-family:var(--mono)">21</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">部署单元</div><div id="uniModTotal" style="font-size:22px;font-weight:bold;color:var(--text);font-family:var(--mono)">441</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已部署最新版</div><div id="uniModDone" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
-      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.12.6</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.12.7</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已完成轮次</div><div id="uniModCycle" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
     </div>
     <div style="height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:6px"><div id="uniModBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00d4ff,#52C41A);transition:width .3s"></div></div>
@@ -5770,6 +5770,82 @@ select option{background:#040b1a;color:var(--cyan)}
     <div id="uniModLog" style="max-height:70px;overflow-y:auto;background:rgba(0,0,0,0.3);border-radius:6px;padding:6px;font-size:10px;font-family:monospace"></div>
   </div>
 </div>
+<!-- 🌐 真实多节点分发 · 实际接口直连 -->
+<div class="panel wide" id="realNodePanel" style="background:linear-gradient(135deg,rgba(34,197,94,0.12),rgba(0,212,255,0.08));border:1px solid rgba(34,197,94,0.45)">
+  <div class="panel-hdr"><div class="panel-title"><span class="ico">🌐</span>真实多节点分发 · 实际接口直连</div><div class="panel-badge" id="rnBadge" style="background:rgba(0,212,255,0.18);color:#00d4ff">● 探测中</div></div>
+  <div style="padding:14px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px">
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:9px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">在线节点</div><div id="rnOnline" style="font-size:20px;font-weight:bold;color:#52C41A;font-family:var(--mono)">—</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:9px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">指纹一致</div><div id="rnMatch" style="font-size:20px;font-weight:bold;color:#00d4ff;font-family:var(--mono)">—</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:9px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">线上版本</div><div id="rnTarget" style="font-size:15px;font-weight:bold;color:#FACC15;font-family:var(--mono)">—</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:9px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">平均延迟</div><div id="rnMs" style="font-size:20px;font-weight:bold;color:#C4B5FD;font-family:var(--mono)">—</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:9px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">真实分发接口</div><div id="rnIface" style="font-size:18px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div><div id="rnIfaceSub" style="font-size:9px;color:var(--text-dim)">已接入 / 自动检测</div></div>
+    </div>
+    <div id="rnRows" style="max-height:230px;overflow-y:auto;background:rgba(0,0,0,0.22);border-radius:8px;padding:4px 2px;margin-bottom:10px"><div style="padding:12px;text-align:center;font-size:11px;color:var(--text-dim)">正在实时探测各节点…</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px">
+      <button onclick="rnProbe(1)" style="padding:7px 16px;background:linear-gradient(135deg,#22c55e,#00d4ff);border:none;border-radius:8px;color:#04121a;font-size:12px;font-weight:bold;cursor:pointer">🔄 立即重新探测（真实 HTTP）</button>
+      <button id="rnAutoBtn" onclick="rnToggleAuto()" style="padding:7px 14px;background:rgba(34,197,94,0.14);border:1px solid rgba(34,197,94,0.5);color:#52C41A;border-radius:8px;font-size:12px;cursor:pointer">⏱️ 自动探测 30s</button>
+      <button onclick="rnShowProviders()" style="padding:7px 14px;background:rgba(0,212,255,0.12);border:1px solid rgba(0,212,255,0.4);color:#00d4ff;border-radius:8px;font-size:12px;cursor:pointer">🔌 分发接口清单</button>
+    </div>
+    <div id="rnNote" style="font-size:10px;color:var(--text-dim);text-align:center">数据来源：后端实时抓取每个节点 index.html 计算指纹 · 实际分发走 Surge CLI / GitHub / wrangler / doubaoapps / Render</div>
+  </div>
+</div>
+<script>
+(function(){
+  var API='https://universal-pay-alipay.onrender.com/api/deploy/nodes';
+  var PROV='https://universal-pay-alipay.onrender.com/api/deploy/providers';
+  var timer=null, auto=false;
+  window.rnProbe=function(force){
+    var note=document.getElementById('rnNote'); if(!note) return;
+    note.textContent='🛰️ 正在实时探测 '+ '…';
+    fetch(API+(force?'?refresh=1':''),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      if(!d||!d.nodes) throw new Error('bad payload');
+      window.__rnData=d; rnRender(d);
+    }).catch(function(e){
+      note.textContent='📴 后端探测不可达：'+e.message+'（页面正常，稍后自动重试）';
+      document.getElementById('rnBadge').textContent='● 探测失败';
+      document.getElementById('rnBadge').style.color='#F87171';
+    });
+  };
+  function dot(ok){return '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+(ok?'#52C41A':'#F87171')+';margin-right:5px"></span>'}
+  function rnRender(d){
+    var s=d.summary||{}, t=d.target||{};
+    document.getElementById('rnOnline').textContent=(s.online||0)+'/'+(s.total||0);
+    document.getElementById('rnMatch').textContent=(s.md5Match||0)+'/'+(s.comparable||0);
+    document.getElementById('rnTarget').textContent=(t.version||'—')+(t.md5?(' · '+t.md5):'');
+    document.getElementById('rnMs').textContent=(s.avgMs||0)+'ms';
+    var b=document.getElementById('rnBadge');
+    b.textContent=s.consistent?'● 全部节点一致':'● 存在差异';
+    b.style.background=s.consistent?'rgba(82,196,26,0.2)':'rgba(250,173,20,0.2)';
+    b.style.color=s.consistent?'#52C41A':'#FAAD14';
+    var rows=(d.nodes||[]).map(function(n){
+      var st=n.online?(n.md5Match===false?'⚠️':(n.md5Match===null?'·':'✅')):'✕';
+      var ver=n.version&&n.version!=='—'?n.version:'';
+      return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,0.05)">'+
+        '<div style="min-width:0"><div style="font-size:11px;color:var(--text);font-weight:600">'+dot(n.online)+n.name+' <span style="font-size:9px;color:var(--text-dim)">'+n.platform+'</span></div>'+
+        '<div style="font-size:9px;color:var(--text-dim);font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px">'+n.iface+'</div></div>'+
+        '<div style="text-align:right;font-size:9px;font-family:monospace;color:var(--text-dim);white-space:nowrap">'+st+' '+n.ms+'ms · <span style="color:'+(n.md5Match===true?'#52C41A':(n.online?'#FAAD14':'#F87171'))+'">'+(n.md5||'—')+'</span> '+ver+'</div></div>';
+    }).join('');
+    document.getElementById('rnRows').innerHTML=rows;
+    document.getElementById('rnNote').textContent='🕒 探测于 '+new Date(d.ts).toLocaleTimeString()+' · 目标判定：'+(t.source==='local-build'?'后端本地构建':'线上多数共识')+' · 后端 '+(d.mode||'');
+  }
+  window.rnToggleAuto=function(){
+    auto=!auto;
+    var btn=document.getElementById('rnAutoBtn');
+    if(auto){ btn.textContent='⏸️ 停止自动探测'; btn.style.color='#FACC15'; timer=setInterval(function(){rnProbe(0)},30000); rnProbe(0); }
+    else { btn.textContent='⏱️ 自动探测 30s'; btn.style.color='#52C41A'; if(timer){clearInterval(timer);timer=null} }
+  };
+  window.rnShowProviders=function(){
+    fetch(PROV,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      var list=(d.providers||[]).map(function(p){return '<div style="display:flex;justify-content:space-between;padding:4px 10px;font-size:10px;border-bottom:1px solid rgba(255,255,255,0.05)"><span>'+(p.configured?'🟢':'⚪')+' '+p.name+' <span style="color:var(--text-dim)">'+(p.env||[]).join('/')+'</span></span><span style="color:'+(p.configured?'#52C41A':'#FAAD14')+'">'+(p.configured?'已接入':'待配置')+' · '+p.nodes+' 节点</span></div>'}).join('');
+      document.getElementById('rnRows').innerHTML='<div style="padding:6px 10px;font-size:10px;color:var(--text-dim)">🔌 分发接口自动检测 · 已接入 '+(d.configured||0)+'/'+(d.providers||[]).length+'</div>'+list+
+        '<div style="padding:8px 10px;font-size:9px;color:var(--text-dim)">'+d.executor+'</div>';
+      document.getElementById('rnNote').textContent='接口清单来自后端 /api/deploy/providers · 点「立即重新探测」回到节点状态';
+    }).catch(function(e){document.getElementById('rnNote').textContent='接口清单获取失败：'+e.message});
+  };
+  setTimeout(function(){ if(document.getElementById('realNodePanel')) rnProbe(0); }, 2500);
+})();
+</script>
 <!-- 📲 全宇宙层级 · 系统更新全覆盖 -->
 <div class="panel wide"><div class="panel-hdr"><div class="panel-title"><span class="ico">📲</span>全宇宙层级 · 系统更新全覆盖</div><div class="panel-badge" style="background:rgba(82,196,26,0.2);color:#52C41A">所有层级生效</div></div>
   <div style="padding:0 14px 6px;font-size:12px;color:var(--text-dim)">系统更新 · 在<b style="color:#52C41A">所有层级</b>都起作用 · 全宇宙节点全覆盖 · <b style="color:#52C41A">离线也保持</b></div>
@@ -6743,7 +6819,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.6 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.7 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -20941,7 +21017,7 @@ try{scanHistoryRender();}catch(e){}
   var KEY='ues_uni_module_redeploy';
   var UNIS=['主宇宙','平行A','平行B','时空线α','时空线β','量子时空','永恒时空','梦境时空','混沌时空','地球宇宙','火星宇宙','开普勒-442b宇宙','伊甸星宇宙','赛博坦宇宙','织女星II宇宙','新地球宇宙','北极星III宇宙','月球宇宙','超级地球宇宙','海洋星球宇宙','高山星球宇宙'];
   var MODS=[['atmosphere','大气'],['economy','经济'],['communication','通信'],['internet','互联网'],['immortality','永生'],['climate','气候'],['planet','星球'],['resource','资源'],['ecosystem','生态'],['space','太空'],['cosmos','宇宙'],['defense','防御'],['karma','人品'],['solar','太阳风暴'],['marriage','婚姻'],['education','教育'],['medical','医疗'],['ai','AI'],['spirit','精神'],['devices','设备'],['magneto','地磁']];
-  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.12.6'])[0];
+  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.12.7'])[0];
   var st={auto:true,deployed:0,cycle:0,idx:0,logs:[],last:null,ver:VERSION};
   var timer=null;
   function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'{}'); if(typeof d.auto==='boolean') st.auto=d.auto; if(typeof d.cycle==='number') st.cycle=d.cycle; if(d.ver) st.ver=d.ver; }catch(e){} }

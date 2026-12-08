@@ -626,5 +626,162 @@ app.post('/wallet/api/v1/recharge', (req, res) => {
   res.json(walletOk({ orderNo: order.outBizNo, amount: amt, status: 'SUCCESS', channel: channel || 'alipay', bridgeBalance: WALLET_LEDGER.bridge.available_amount }));
 });
 
+
+/* ================= 真实多节点分发 · 实时探针 + 分发接口自动接入 ================= */
+const REAL_NODES = [
+  { id:'surge-final',   name:'Surge · final',      platform:'Surge CLI',        iface:'surge ./deploy universal-system-final.surge.sh', url:'https://universal-system-final.surge.sh/index.html' },
+  { id:'surge-latest',  name:'Surge · latest',     platform:'Surge CLI',        iface:'surge ./deploy universal-system-latest.surge.sh', url:'https://universal-system-latest.surge.sh/index.html' },
+  { id:'surge-main',    name:'Surge · main',       platform:'Surge CLI',        iface:'surge ./deploy universal-system.surge.sh', url:'https://universal-system.surge.sh/index.html' },
+  { id:'surge-deploy',  name:'Surge · deploy',     platform:'Surge CLI',        iface:'surge ./deploy universal-system-deploy.surge.sh', url:'https://universal-system-deploy.surge.sh/index.html' },
+  { id:'surge-equality',name:'Surge · equality',   platform:'Surge CLI',        iface:'surge ./deploy universal-equality.surge.sh', url:'https://universal-equality.surge.sh/index.html' },
+  { id:'cf-pages',      name:'Cloudflare Pages',   platform:'CF Pages',         iface:'wrangler pages deploy . --project-name universal-system', url:'https://universal-system.pages.dev/index.html' },
+  { id:'cf-worker',     name:'Cloudflare Worker',  platform:'CF Workers',       iface:'wrangler deploy (universal-equality)', url:'https://universal-equality.universal-equality.workers.dev/index.html' },
+  { id:'render-static', name:'Render Static',      platform:'Render',           iface:'git push → auto build', url:'https://universal-system-v3.onrender.com/index.html' },
+  { id:'github-pages',  name:'GitHub Pages（入口跳转）', platform:'GitHub',      iface:'git push gh-pages（301 → Surge 主站）', url:'https://littlezombie241314.github.io/universal-system-v2/', versionOnly:true },
+  { id:'doubaoapps',    name:'doubaoapps',         platform:'doubaoapps',       iface:'lark-cli apps +deploy --app-id app_17f4htz1kfy', url:'https://xb4r414nb9.doubaoapps.com/app/app_17f4htz1kfy/', versionOnly:true },
+  { id:'backend',       name:'支付后端',            platform:'Render Web',       iface:'git push → auto build', url:'https://universal-pay-alipay.onrender.com/api/health', api:true }
+];
+
+let _deployCache = { ts: 0, data: null };
+
+async function probeNode(n) {
+  const t0 = Date.now();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const r = await fetch(n.url + (n.url.includes('?') ? '&' : '?') + '_t=' + Date.now(), {
+      signal: ctrl.signal,
+      redirect: 'follow',
+      headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache', 'User-Agent': 'UES-NodeProbe/1.0' }
+    });
+    const buf = Buffer.from(await r.arrayBuffer());
+    const ms = Date.now() - t0;
+    const md5 = require('crypto').createHash('md5').update(buf).digest('hex');
+    const text = n.api ? '' : buf.toString('utf8');
+    const m = text.match(/v1\.\d+\.\d+/);
+    return {
+      id: n.id, name: n.name, platform: n.platform, iface: n.iface, url: n.url,
+      status: r.status, online: r.ok, ms, bytes: buf.length,
+      md5: md5.slice(0, 8), version: n.api ? 'API' : (m ? m[0] : '—'),
+      versionOnly: !!n.versionOnly, api: !!n.api, md5Match: null
+    };
+  } catch (e) {
+    return {
+      id: n.id, name: n.name, platform: n.platform, iface: n.iface, url: n.url,
+      status: 0, online: false, ms: Date.now() - t0, bytes: 0, md5: '—', version: '—',
+      error: (e && e.name === 'AbortError') ? 'timeout' : String((e && e.message) || e).slice(0, 80)
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function buildDeployReport(force) {
+  const now = Date.now();
+  if (!force && _deployCache.data && now - _deployCache.ts < 20000) return _deployCache.data;
+  const nodes = await Promise.all(REAL_NODES.map(probeNode));
+
+  // 目标版本：优先本地构建产物；否则取在线节点中的多数共识（真实线上版本）
+  const target = { version: '—', md5: '', size: 0, source: 'consensus' };
+  try {
+    const local = fs.readFileSync(path.join(__dirname, '..', 'index.html'));
+    target.md5 = require('crypto').createHash('md5').update(local).digest('hex').slice(0, 8);
+    target.size = local.length;
+    const vm = local.toString('utf8').match(/v1\.\d+\.\d+/);
+    if (vm) target.version = vm[0];
+    target.source = 'local-build';
+  } catch (e) {}
+
+  const comparableNodes = nodes.filter(n => !n.api && !n.versionOnly && n.online);
+  if (target.source === 'consensus' && comparableNodes.length) {
+    const tally = {};
+    comparableNodes.forEach(n => { tally[n.md5] = (tally[n.md5] || 0) + 1; });
+    const top = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
+    const ref = comparableNodes.find(n => n.md5 === top);
+    target.md5 = top; target.version = ref.version; target.size = ref.bytes; target.source = 'consensus';
+  }
+
+  nodes.forEach(n => {
+    if (n.api || n.versionOnly) { n.md5Match = null; return; }
+    n.md5Match = !!target.md5 && n.md5 === target.md5;
+  });
+
+  const online = nodes.filter(n => n.online).length;
+  const matched = nodes.filter(n => n.md5Match === true).length;
+  const comparable = nodes.filter(n => n.md5Match !== null && n.online).length;
+  const summary = {
+    total: nodes.length, online, md5Match: matched, comparable,
+    consistent: comparable > 0 && matched === comparable,
+    avgMs: Math.round(nodes.reduce((a, n) => a + n.ms, 0) / nodes.length)
+  };
+  const data = { success: true, mode: 'live-probe', target, summary, nodes, ts: now, iso: new Date(now).toISOString() };
+  _deployCache = { ts: now, data };
+  return data;
+}
+
+// 真实节点状态（实时 HTTP 探测：状态码 / 延迟 / 指纹 / 版本）
+app.get('/api/deploy/nodes', async (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  try {
+    const data = await buildDeployReport(req.query.refresh === '1');
+    res.json(data);
+  } catch (e) {
+    res.status(500).json({ success: false, msg: String(e.message || e) });
+  }
+});
+
+// 分发接口自动接入：检测凭据 → 返回可用真实接口清单
+function deployProviders() {
+  const has = (k) => !!(process.env[k] && String(process.env[k]).trim());
+  return [
+    { id:'surge', name:'Surge CLI', configured: has('SURGE_TOKEN') || has('SURGE_LOGIN'), env:['SURGE_TOKEN'], nodes:5, real:true },
+    { id:'github', name:'GitHub git push', configured: has('GITHUB_TOKEN') || has('GH_TOKEN'), env:['GITHUB_TOKEN'], nodes:2, real:true },
+    { id:'cloudflare', name:'Cloudflare wrangler', configured: has('CLOUDFLARE_API_TOKEN') || has('CF_API_TOKEN'), env:['CLOUDFLARE_API_TOKEN'], nodes:2, real:true },
+    { id:'render', name:'Render Deploy Hook', configured: has('RENDER_DEPLOY_HOOK'), env:['RENDER_DEPLOY_HOOK'], nodes:2, real:true, hook:true },
+    { id:'cloudflare_pages_hook', name:'Cloudflare Pages Hook', configured: has('CF_PAGES_DEPLOY_HOOK'), env:['CF_PAGES_DEPLOY_HOOK'], nodes:1, real:true, hook:true },
+    { id:'doubaoapps', name:'doubaoapps (lark-cli)', configured: has('LARK_APP_TOKEN') || has('DOUBAO_DEPLOY_HOOK'), env:['DOUBAO_DEPLOY_HOOK'], nodes:1, real:true, hook: has('DOUBAO_DEPLOY_HOOK') }
+  ];
+}
+
+app.get('/api/deploy/providers', (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  const list = deployProviders();
+  res.json({
+    success: true,
+    autoAttach: true,
+    configured: list.filter(p => p.configured).length,
+    providers: list,
+    executor: 'deploy_stable.sh（工作站侧真实分发：Surge×5 / GitHub / Cloudflare Worker / Cloudflare Pages / doubaoapps / Render）',
+    ts: Date.now()
+  });
+});
+
+// 需要凭据的真实分发触发（只跑已配置的 hook，未配置的如实返回）
+app.post('/api/deploy/trigger', async (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  const hooks = [
+    { id:'render', url: process.env.RENDER_DEPLOY_HOOK },
+    { id:'cloudflare_pages_hook', url: process.env.CF_PAGES_DEPLOY_HOOK },
+    { id:'doubaoapps', url: process.env.DOUBAO_DEPLOY_HOOK }
+  ].filter(h => h.url);
+  const results = [];
+  for (const h of hooks) {
+    const t0 = Date.now();
+    try {
+      const r = await fetch(h.url, { method: 'POST' });
+      results.push({ id: h.id, triggered: true, status: r.status, ms: Date.now() - t0 });
+    } catch (e) {
+      results.push({ id: h.id, triggered: false, error: String(e.message || e).slice(0, 80), ms: Date.now() - t0 });
+    }
+  }
+  res.json({
+    success: results.length > 0 && results.every(r => r.triggered),
+    triggered: results,
+    skipped: deployProviders().filter(p => p.hook && !p.configured).map(p => p.id),
+    note: results.length === 0 ? '服务端未配置任何 Deploy Hook；真实分发请在工作站执行 deploy_stable.sh（凭据在工作站侧）' : '已调用真实分发接口',
+    ts: Date.now()
+  });
+});
+
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => console.log('[真实支付宝后端] 运行于 :' + PORT + ' · 模式=' + MODE + ' · configured=' + cfgOk()));
