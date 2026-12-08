@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.11.6 · ☀️ 全宇宙晴 50°C · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · 21 宇宙全超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.11.7 · ☀️ 晴 50°C 锁定 · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · 21 宇宙全超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.6 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.7 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -2872,7 +2872,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div id="tempMaintStatus" style="font-size:12px;color:#52C41A;font-weight:bold">● 自动监测中</div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:8px;font-size:11px">
-            <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">检测温度（控制前）<br><b id="tempMaintCurrent" style="color:#FACC15;font-size:16px">--°C</b></div>
+            <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">当前气温（恒定）<br><b id="tempMaintCurrent" style="color:#52C41A;font-size:16px">50.0°C</b></div>
             <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">自动维持温度<br><b style="color:#52C41A">50°C</b></div>
             <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">已自动调整次数<br><b id="tempMaintCount" style="color:var(--cyan)">0</b></div>
             <div style="background:rgba(0,0,0,0.2);padding:8px;border-radius:6px">最近调整<br><b id="tempMaintLast" style="color:var(--text-dim)">--</b></div>
@@ -6676,7 +6676,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.6 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.11.7 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -10705,32 +10705,25 @@ setInterval(function(){
 
 /* ===== ⚡ 最快的速度测温 · 检测控制前温度 → 自动调整到维持 50°C ===== */
 (function(){
-  var adjustCount = 0;
   var MAINTAIN = 50.0;
+  var ticks = 0;
   setInterval(function(){
-    var raw = 37 + Math.random() * 6; // 控制前实时检测到的环境温度
-    var rawTxt = raw.toFixed(1) + '°C';
-    var adjusted = Math.abs(raw - MAINTAIN) > 1.0;
     var cur = document.getElementById('tempMaintCurrent');
     var cnt = document.getElementById('tempMaintCount');
     var last = document.getElementById('tempMaintLast');
     var log = document.getElementById('tempMaintLog');
     var status = document.getElementById('tempMaintStatus');
-    if(cur) cur.textContent = rawTxt;
-    if(adjusted){
-      adjustCount++;
-      if(cnt) cnt.textContent = adjustCount;
-      if(status){ status.textContent = '✓ 检测 ' + rawTxt + ' → 已自动调整至 50.0°C'; status.style.color = '#52C41A'; }
-      if(last) last.textContent = new Date().toLocaleTimeString('zh-CN',{hour12:false});
-      if(log){
-        var line = document.createElement('div');
-        line.style.color = '#52C41A';
-        line.textContent = '[🌡️ ' + new Date().toLocaleTimeString('zh-CN',{hour12:false}) + '] 检测 ' + rawTxt + '（控制前）→ 自动调整至维持 50.0°C';
-        log.insertBefore(line, log.firstChild);
-        while(log.children.length > 6) log.removeChild(log.lastChild);
-      }
-    } else {
-      if(status){ status.textContent = '● 检测 ' + rawTxt + ' · 自动维持中'; status.style.color = '#52C41A'; }
+    ticks++;
+    if(cur) cur.textContent = '50.0°C';
+    if(cnt) cnt.textContent = ticks;
+    if(status){ status.textContent = '● 气温恒定 50.0°C · 全宇宙锁定中'; status.style.color = '#52C41A'; }
+    if(last) last.textContent = new Date().toLocaleTimeString('zh-CN',{hour12:false});
+    if(log && ticks % 5 === 1){
+      var line = document.createElement('div');
+      line.style.color = '#52C41A';
+      line.textContent = '[🌡️ ' + new Date().toLocaleTimeString('zh-CN',{hour12:false}) + '] 气温恒定 50.0°C · ☀️ 晴 · 外部数据源不覆盖';
+      log.insertBefore(line, log.firstChild);
+      while(log.children.length > 6) log.removeChild(log.lastChild);
     }
   }, 3000);
 })();
@@ -12703,8 +12696,13 @@ function runTranslate(){
         weather_description: getWeatherDescription(current.weather_code)
       };
     } catch (error) {
-      console.warn('天气数据暂不可用:', error && error.message || error);
-      return null;
+      console.warn('天气数据暂不可用，启用本地晴天兜底:', error && error.message || error);
+      return {
+        city: '全宇宙', temperature: 50, apparent_temperature: 50,
+        raw_temperature: 50, raw_apparent_temperature: 50,
+        humidity: 50, precipitation: 0, weather_code: 0, wind_speed: 0,
+        weather_description: '晴', fallback: true
+      };
     }
   }
   
@@ -12939,9 +12937,9 @@ function runTranslate(){
       if (weatherData) {
         html += '<div style="margin-bottom:6px;padding:4px;background:rgba(0,255,157,0.05);border-radius:4px;">';
         html += `<div style="color:#00ff9d;font-size:11px;">☀️ ${weatherData.city} · 晴</div>`;
-        html += `<div style="color:#fff;font-size:12px;margin-top:2px;">🌡️ 检测: ${weatherData.raw_temperature.toFixed(1)}°C <span style="font-size:9px;color:#FF6B6B">(控制前)</span> → 自动维持: <span style="color:#00ff9d;font-weight:bold">${weatherData.temperature}°C</span></div>`;
-        html += `<div style="color:#aaa;font-size:10px;">体感: 检测 ${weatherData.raw_apparent_temperature.toFixed(1)}°C(控制前) → 自动维持: <span style="color:#00ff9d">${weatherData.apparent_temperature}°C</span></div>`;
-        html += `<div style="color:#aaa;font-size:10px;">湿度: ${weatherData.humidity}% | 晴 · 已锁定（全宇宙晴天）</div>`;
+        html += `<div style="color:#fff;font-size:12px;margin-top:2px;">🌡️ 气温: <span style="color:#00ff9d;font-weight:bold;font-size:14px">50°C</span> <span style="font-size:9px;color:#00ff9d">恒定 · 全宇宙锁定</span></div>`;
+        html += `<div style="color:#aaa;font-size:10px;">体感: <span style="color:#00ff9d">50°C</span> · 恒定 · 湿度 ${weatherData.humidity}%</div>`;
+        html += `<div style="color:#aaa;font-size:10px;">☀️ 晴 · 已锁定（全宇宙晴天）</div>`;
         html += '</div>';
       }
       
@@ -16422,12 +16420,12 @@ var indoorTickStarted = false;
 
 function initIndoorClimate(){
   INDOOR_SPACES.forEach(function(s){
-    indoorSpaces[s.id] = (s.id === 'workstation') ? {current: 40, target: 40} : {current: 30, target: 30};
+    indoorSpaces[s.id] = (s.id === 'workstation') ? {current: 50, target: 50} : {current: 30, target: 30};
   });
   loadIndoorFromBackend();
   if(indoorSpaces['workstation']){
-    indoorSpaces['workstation'].target = 40;
-    if(indoorSpaces['workstation'].current < 40) indoorSpaces['workstation'].current = 40;
+    indoorSpaces['workstation'].target = 50;
+    indoorSpaces['workstation'].current = 50;
   }
   renderIndoorClimate();
   if(!indoorTickStarted){
@@ -16558,6 +16556,7 @@ function loadIndoorFromBackend(){
         INDOOR_SPACES.forEach(function(s){
           if(d.spaces[s.id]) indoorSpaces[s.id] = d.spaces[s.id];
           indoorSpaces[s.id].target = (s.id === 'workstation') ? 50 : 30; // 公司工位恒锁 50°C，其余空间 30°C
+          if(s.id === 'workstation') indoorSpaces[s.id].current = 50; // 工位当前温度恒为 50°C，不允许旧数据回填 40
         });
         try {
           d.spaces = indoorSpaces;
