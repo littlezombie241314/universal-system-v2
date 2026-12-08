@@ -356,7 +356,8 @@ app.get('/api/resurrection/state', (req, res) => res.json({
 /* ================= ☀️ 太阳 / 🌌 宇宙 全网统一计数（每 10 秒各 +1） ================= */
 // 计数 = 基准 21 + 经过的 10 秒间隔数，服务端按时间计算，所有客户端看到同一个数字
 const SUNUNI_INTERVAL_MS = 10000;
-const SUNUNI_BASE = 21;
+const SUNUNI_BASE = 100000000000; // 宇宙 / 太阳 / 星球统一 1000亿基准
+const PLANET_BASE = 100000000000; // 星球基准 1000 亿，随太阳同步每步 +1
 const SUNUNI_EPOCH = Date.parse(process.env.SUNUNI_EPOCH || '2026-12-08T00:00:00+08:00');
 
 function sunUniState() {
@@ -368,7 +369,12 @@ function sunUniState() {
     module: 'sununi',
     universes: n,
     suns: n,
+    planets: n, // 与宇宙 / 太阳 完全一致
+    planetBase: PLANET_BASE,
+    planetsPerStep: 1,
     diff: 0,
+    paused: false,
+    permanent: true,
     intervalMs: SUNUNI_INTERVAL_MS,
     epoch: SUNUNI_EPOCH,
     nextInMs: (now < SUNUNI_EPOCH) ? (SUNUNI_EPOCH - now) : (SUNUNI_INTERVAL_MS - ((now - SUNUNI_EPOCH) % SUNUNI_INTERVAL_MS)),

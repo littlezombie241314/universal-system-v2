@@ -738,7 +738,7 @@ select option{background:#040b1a;color:var(--cyan)}
     <div class="stat amber"><div class="stat-icon">🌪️</div><div class="stat-val">0</div><div class="stat-lbl">全宇宙自然灾害</div></div>
     <div class="stat magenta"><div class="stat-icon">🧬</div><div class="stat-val">MAX</div><div class="stat-lbl">全体智商等级</div></div>
     <div class="stat purple"><div class="stat-icon">🕊️</div><div class="stat-val" id="statRevived">9833亿</div><div class="stat-lbl">已复活存在</div></div>
-    <div class="stat cyan"><div class="stat-icon">🪐</div><div class="stat-val">1000亿</div><div class="stat-lbl">合作星球</div></div>
+    <div class="stat cyan"><div class="stat-icon">🪐</div><div class="stat-val" id="topCoopPlanetVal" style="font-size:15px">100,000,000,000</div><div class="stat-lbl">合作星球</div></div>
     <div class="stat green"><div class="stat-icon">🤝</div><div class="stat-val" id="statCoopUni">21</div><div class="stat-lbl">合作宇宙</div></div>
   </div>
 
@@ -1769,7 +1769,7 @@ select option{background:#040b1a;color:var(--cyan)}
               ✓ 全平台业务验证通过 · 太阳风暴模块仅做资源可达性检查（/api/solar-storm/state 200） · 其余模块全部真实业务操作验证通过
             </div>
             <div style="margin-top:8px;padding:6px 10px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);border-radius:6px;font-size:10px;color:#00d4ff;text-align:center">
-              ⬆️ 全平台最新版 v1.12.8 · 超量子通道全网统一 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 50°C · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙 ↔ <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳（10s 各 +1） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
+              ⬆️ 全平台最新版 v1.13.0 · 超量子通道全网统一 · 🌌宇宙×♻️模块 自动重部署 · ☀️ 晴 50°C · MUOS v3.1 · 已部署数字智能工控板 MUIA-CORE-01 · ∞ Qbps · 超量子 5.0 · 0 ms · <span id="topSunCount" style="color:#FACC15;font-weight:bold">21</span> 太阳 ↔ <span id="topPlanetCount" style="color:#00d4ff;font-weight:bold">21</span> 星球 ↔ <span id="topUniCount" style="color:#C4B5FD;font-weight:bold">21</span> 宇宙（10s 各 +1 · 永不暂停） · ∞ 超量子网速 · 168 层级 / 12 星球 / 4 交通工具系统
             </div>
           </div>
 
@@ -1801,7 +1801,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.8 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.13.0 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -2762,37 +2762,52 @@ select option{background:#040b1a;color:var(--cyan)}
 
 <!-- ☀️ 太阳数量 · 🌌 宇宙数量 · 1:1 同步扩容 -->
 <div class="panel wide" style="background:linear-gradient(135deg,rgba(250,204,21,0.13),rgba(139,92,246,0.08));border:1px solid rgba(250,204,21,0.4)">
-  <div class="panel-hdr"><div class="panel-title"><span class="ico">☀️</span>太阳数量 · 宇宙数量 · 1:1 同步扩容</div><div class="panel-badge" id="sunUniBadge" style="background:rgba(82,196,26,0.2);color:#52C41A">✓ 同步中</div></div>
+  <div class="panel-hdr"><div class="panel-title"><span class="ico">☀️</span>太阳 · 🪐 星球 · 🌌 宇宙 · 总数严格一致 · 1000亿基准 · 永久自动</div><div class="panel-badge" id="sunUniBadge" style="background:rgba(82,196,26,0.2);color:#52C41A">✓ 同步中</div></div>
   <div style="padding:14px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px">
       <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(139,92,246,0.35);border-radius:8px;padding:12px;text-align:center">
         <div style="font-size:22px">🌌</div>
-        <div id="sunUniCount" style="font-size:30px;font-weight:bold;color:#C4B5FD;font-family:var(--mono);line-height:1.1">21</div>
+        <div id="sunUniCount" style="font-size:30px;font-weight:bold;color:#C4B5FD;font-family:var(--mono);line-height:1.1">1000.00亿</div>
         <div style="font-size:10px;color:var(--text-dim)">宇宙总数</div>
       </div>
       <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(250,204,21,0.35);border-radius:8px;padding:12px;text-align:center">
         <div style="font-size:22px">☀️</div>
-        <div id="sunUniSunCount" style="font-size:30px;font-weight:bold;color:#FACC15;font-family:var(--mono);line-height:1.1">21</div>
+        <div id="sunUniSunCount" style="font-size:30px;font-weight:bold;color:#FACC15;font-family:var(--mono);line-height:1.1">1000.00亿</div>
         <div style="font-size:10px;color:var(--text-dim)">太阳总数</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(0,212,255,0.35);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:22px">🪐</div>
+        <div id="sunUniPlanetCount" style="font-size:22px;font-weight:bold;color:#00d4ff;font-family:var(--mono);line-height:1.3">1000.00亿</div>
+        <div style="font-size:10px;color:var(--text-dim)">星球总数</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(0,212,255,0.28);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:22px">🪐➕</div>
+        <div id="sunUniPlanetStock" style="font-size:17px;font-weight:bold;color:#00d4ff;font-family:var(--mono);line-height:1.2">100,000,000,000</div>
+        <div style="font-size:10px;color:var(--text-dim)">精确值（1000亿基准 · 每10秒+1）</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(82,196,26,0.3);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-size:22px">🤝</div>
+        <div id="sunUniCoopStock" style="font-size:17px;font-weight:bold;color:#52C41A;font-family:var(--mono);line-height:1.2">100,000,000,000</div>
+        <div style="font-size:10px;color:var(--text-dim)">合作星球（全部合作）</div>
       </div>
       <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(0,255,157,0.3);border-radius:8px;padding:12px;text-align:center">
         <div style="font-size:22px">⚖️</div>
         <div id="sunUniDiff" style="font-size:24px;font-weight:bold;color:#52C41A;font-family:var(--mono);line-height:1.2">0</div>
-        <div style="font-size:10px;color:var(--text-dim)">同步差值（颗）</div>
+        <div style="font-size:10px;color:var(--text-dim)">同步差值（宇宙 = 太阳 = 星球）</div>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;font-size:11px;margin-bottom:12px">
       <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">每宇宙主恒星<br><b style="color:#FACC15">1 颗 ☀️</b></div>
-      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">恒星系总量<br><b id="sunUniSystems" style="color:#52C41A">21 个</b></div>
+      <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">恒星系总量<br><b id="sunUniSystems" style="color:#52C41A">1000.00亿 个</b></div>
       <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">同步扩容次数<br><b id="sunUniOps" style="color:var(--cyan)">0</b></div>
       <div style="background:rgba(0,0,0,0.22);border-radius:6px;padding:8px">最近扩容<br><b id="sunUniLast" style="color:var(--text-dim)">—</b></div>
     </div>
     <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;background:rgba(0,0,0,0.22);border-radius:8px;padding:8px 12px">
       <span style="font-size:12px;font-weight:bold;color:#FACC15">🤖 自动同步扩容</span>
-      <span id="sunUniAutoInfo" style="font-size:11px;color:#52C41A;font-family:var(--mono)">运行中 · 每 10 秒 +1 宇宙 +1 太阳</span>
+      <span id="sunUniAutoInfo" style="font-size:11px;color:#52C41A;font-family:var(--mono)">运行中 · 每 10 秒 宇宙 +1 / 太阳 +1 / 星球 +1 · 永不暂停</span>
       <span id="sunUniSource" style="font-size:11px;color:#52C41A">🌐 全网统一计数</span>
       <span id="sunUniCountdown" style="font-size:11px;color:var(--cyan);font-family:var(--mono)">下次 —s</span>
-      <button id="sunUniAutoBtn" onclick="sunUniToggleAuto()" style="padding:5px 12px;background:rgba(0,212,255,0.14);border:1px solid rgba(0,212,255,0.4);color:#00d4ff;border-radius:6px;font-size:11px;cursor:pointer">⏸️ 暂停</button>
+      <span id="sunUniAutoBtn" style="padding:5px 12px;background:rgba(82,196,26,0.14);border:1px solid rgba(82,196,26,0.45);color:#52C41A;border-radius:6px;font-size:11px;font-weight:bold">🔒 永久自动 · 不可暂停</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px">
       <button onclick="sunUniExpand(1)" style="padding:8px 18px;background:linear-gradient(135deg,#FACC15,#F97316);border:none;border-radius:8px;color:#1a1a1a;font-size:12px;font-weight:bold;cursor:pointer">+1 宇宙 +1 太阳</button>
@@ -3092,7 +3107,7 @@ select option{background:#040b1a;color:var(--cyan)}
               <span style="font-size:11px;color:#52C41A;background:rgba(82,196,26,0.1);padding:2px 8px;border-radius:10px">✓ 最优</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;font-size:11px">
-              <div style="color:var(--text-dim)">星球数量：<span style="color:var(--text)">1000亿</span></div>
+              <div style="color:var(--text-dim)">星球数量：<span id="cosmosPlanetNum" style="color:var(--text)">100,000,000,000</span></div>
               <div style="color:var(--text-dim)">平均温度：<span style="color:#52C41A;font-weight:bold">50°C</span></div>
               <div style="color:var(--text-dim)">体感温度：<span style="color:#52C41A;font-weight:bold">50°C</span></div>
               <div style="color:var(--text-dim)">宜居率：<span style="color:#52C41A">100%</span></div>
@@ -3148,7 +3163,7 @@ select option{background:#040b1a;color:var(--cyan)}
       <div style="padding:16px">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px">
           <div style="text-align:center;padding:12px;background:rgba(139,92,246,0.05);border-radius:8px">
-            <div style="font-size:24px;font-weight:bold;color:#8B5CF6">1000亿</div>
+            <div id="cosmosCoopNum" style="font-size:19px;font-weight:bold;color:#8B5CF6">100,000,000,000</div>
             <div style="font-size:11px;color:var(--text-dim)">合作星球</div>
           </div>
           <div style="text-align:center;padding:12px;background:rgba(0,212,255,0.05);border-radius:8px">
@@ -4734,8 +4749,8 @@ select option{background:#040b1a;color:var(--cyan)}
     <div class="panel wide"><div class="panel-hdr"><div class="panel-title"><span class="ico">🌌</span>全宇宙星球合作</div><button class="btn green" style="padding:4px 10px;font-size:10px" onclick="planetScan()">🔍 全宇宙星球巡检</button></div>
       <div style="padding:16px">
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px;font-size:11px">
-          <span>合作星球：<b style="color:var(--cyan)">1000亿颗</b>（每颗 = 1 个宇宙）</span>
-          <span>宇宙总数：<b style="color:#C4B5FD">1000亿 + 9</b></span>
+          <span>合作星球：<b id="entCoopNum" style="color:var(--cyan)">100,000,000,000 颗</b>（每颗 = 1 个宇宙 · 自动增加）</span>
+          <span>宇宙总数：<b id="entUniTotal" style="color:#C4B5FD">21</b></span>
           <span>宜居星球：<b style="color:#52C41A">800亿颗</b></span>
           <span>灾害星球：<b style="color:#52C41A">0</b></span>
           <span>资源再生：<b style="color:#52C41A">100%</b></span>
@@ -4867,7 +4882,7 @@ select option{background:#040b1a;color:var(--cyan)}
         </div>
         <div id="planetSingleMode">
           <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:11px">
-            <span>全宇宙星球：<b style="color:var(--cyan)">1000亿颗</b></span>
+            <span>全宇宙星球：<b id="entAllPlanetNum" style="color:var(--cyan)">100,000,000,000 颗</b></span>
             <span>专属星球池：<b style="color:var(--cyan)">∞ 无限</b></span>
             <span>已登记存在：<b style="color:#52C41A" id="planetCount">0 名</b></span>
             <span>状态：<b style="color:#52C41A">每人一颗 · 登记在名下</b></span>
@@ -5759,7 +5774,7 @@ select option{background:#040b1a;color:var(--cyan)}
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">模块数</div><div id="uniModModCount" style="font-size:22px;font-weight:bold;color:#00d4ff;font-family:var(--mono)">21</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">部署单元</div><div id="uniModTotal" style="font-size:22px;font-weight:bold;color:var(--text);font-family:var(--mono)">441</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已部署最新版</div><div id="uniModDone" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
-      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.12.8</div></div>
+      <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">当前版本</div><div id="uniModVer" style="font-size:16px;font-weight:bold;color:#FACC15;font-family:var(--mono)">v1.13.0</div></div>
       <div style="background:rgba(0,0,0,0.25);border-radius:8px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text-dim)">已完成轮次</div><div id="uniModCycle" style="font-size:22px;font-weight:bold;color:#52C41A;font-family:var(--mono)">0</div></div>
     </div>
     <div style="height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;margin-bottom:6px"><div id="uniModBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00d4ff,#52C41A);transition:width .3s"></div></div>
@@ -6821,7 +6836,7 @@ select option{background:#040b1a;color:var(--cyan)}
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">系统版本</div>
               <div style="font-size:12px;color:var(--cyan);font-family:monospace;margin-top:4px;">MUOS v3.1 · 最新版</div>
-              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.12.8 · 2026-11-28</div>
+              <div style="font-size:9px;color:#52C41A;margin-top:2px">✅ 已升级至最新版 · 构建 v1.13.0 · 2026-11-28</div>
             </div>
             <div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;">
               <div style="font-size:11px;color:var(--text-dim);">防篡改等级</div>
@@ -20888,125 +20903,110 @@ try{scanHistoryRender();}catch(e){}
 </script>
 
 <script>
-/* ===== ☀️ 太阳数量 · 🌌 宇宙数量 · 严格 1:1 同步扩容 ===== */
+/* ===== ☀️ 太阳 · 🪐 星球 · 🌌 宇宙 · 三个总数严格一致 · 永久自动 ===== */
 (function(){
   var KEY='ues_sun_uni';
-  var BASE=21;
-  var st={uni:BASE,sun:BASE,ops:0,last:null,log:[],auto:true,nextAt:Date.now()+10000};
+  var BASE=100000000000;                 // 1000 亿基准
   var AUTO_MS=10000, AUTO_STEP=1;
   var API='https://universal-pay-alipay.onrender.com/api/sununi/state';
-  var globalMode=false, globalBusy=false;
+  var st={n:BASE,ops:0,last:null,log:[],nextAt:Date.now()+AUTO_MS};
+  var globalMode=false,busy=false;
+  function grp(n){ try{ return Number(n).toLocaleString('en-US'); }catch(e){ return String(n); } }
+  function big(n){ return (n>=1e8) ? (n/1e8).toFixed(2)+'亿' : grp(n); }
+  function setT(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
   function setSource(ok){
     var el=document.getElementById('sunUniSource');
     if(el){ el.textContent=ok?'🌐 全网统一计数（服务端同步）':'📴 本地计数（后端不可达，恢复后自动对齐）'; el.style.color=ok?'#52C41A':'#FAAD14'; }
   }
+  function fmt(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2); }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({n:st.n,ops:st.ops,last:st.last,log:st.log})); }catch(e){} }
+  function load(){
+    try{ var raw=localStorage.getItem(KEY); if(raw){ var d=JSON.parse(raw)||{}; st.n=Math.max(BASE, parseInt(d.n||BASE,10)||BASE); st.ops=parseInt(d.ops||0,10)||0; st.last=d.last||null; st.log=Array.isArray(d.log)?d.log.slice(0,6):[]; } }catch(e){}
+    if(!(st.n>=BASE)) st.n=BASE;
+  }
+  function render(){
+    var v=st.n;
+    // 三个大卡：宇宙 / 太阳 / 星球
+    setT('sunUniCount', big(v));
+    setT('sunUniSunCount', big(v));
+    setT('sunUniPlanetCount', big(v));
+    // 存量 / 合作星球 / 精确值
+    setT('sunUniPlanetStock', grp(v));
+    setT('sunUniCoopStock', grp(v));
+    setT('topCoopPlanetVal', grp(v));
+    // 其他模块引用
+    setT('cosmosUniNum', big(v));
+    setT('cosmosSunNum', big(v));
+    setT('cosmosPlanetNum', grp(v));
+    setT('cosmosCoopNum', grp(v));
+    setT('entUniTotal', big(v));
+    setT('entCoopNum', grp(v)+' 颗');
+    setT('entAllPlanetNum', grp(v)+' 颗');
+    setT('topUniCount', big(v));
+    setT('topSunCount', big(v));
+    setT('topPlanetCount', big(v));
+    // 差值恒为 0
+    var df=document.getElementById('sunUniDiff'); if(df){ df.textContent='0'; df.style.color='#52C41A'; }
+    setT('sunUniSystems', big(v)+' 个');
+    setT('sunUniOps', st.ops);
+    setT('sunUniLast', st.last||'—');
+    var bd=document.getElementById('sunUniBadge');
+    if(bd){ bd.textContent='✓ 宇宙 = 太阳 = 星球 · 差值 0 · 永久自动'; bd.style.color='#52C41A'; }
+    setT('sunUniAutoInfo', (globalMode?'🌐 全网统一 · 服务端每 ':'运行中 · 每 ')+(AUTO_MS/1000)+' 秒 宇宙 +'+AUTO_STEP+' / 太阳 +'+AUTO_STEP+' / 星球 +'+AUTO_STEP+' · 永不暂停 · 基准 1000亿');
+    setT('sunUniAutoBtn', '🔒 永久自动 · 不可暂停');
+    var lg=document.getElementById('sunUniLog');
+    if(lg) lg.innerHTML=st.log.map(function(x){return '<div style="color:#52C41A">'+x+'</div>';}).join('') || '<div style="color:#888">[☀️] 已启动：宇宙 = 太阳 = 星球 = '+grp(BASE)+'（1000 亿）· 每 10 秒各 +1</div>';
+  }
   function fetchGlobal(done){
-    if(globalBusy) return;
-    globalBusy=true;
+    if(busy){ if(done) done(); return; }
+    busy=true;
     var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
     var timer=setTimeout(function(){ if(ctrl) ctrl.abort(); }, 6000);
     fetch(API,{cache:'no-store',signal:ctrl?ctrl.signal:undefined})
       .then(function(r){ return r.json(); })
       .then(function(d){
-        clearTimeout(timer); globalBusy=false;
+        clearTimeout(timer); busy=false;
         if(d && typeof d.universes==='number'){
-          st.uni=d.universes; st.sun=(typeof d.suns==='number'?d.suns:d.universes);
-          if(st.sun!==st.uni) st.sun=st.uni;
+          st.n=Math.max(BASE, d.universes);
           globalMode=true; setSource(true);
           st.nextAt=Date.now()+AUTO_MS;
           render(); save();
         } else { globalMode=false; setSource(false); }
         if(done) done();
       })
-      .catch(function(){ clearTimeout(timer); globalBusy=false; globalMode=false; setSource(false); if(done) done(); });
-  }
-  function load(){
-    try{
-      var raw=localStorage.getItem(KEY);
-      if(raw){
-        var d=JSON.parse(raw)||{};
-        st.uni=Math.max(BASE, parseInt(d.uni||BASE,10)||BASE);
-        st.ops=parseInt(d.ops||0,10)||0;
-        st.last=d.last||null;
-        st.log=Array.isArray(d.log)?d.log.slice(0,6):[];
-        if(typeof d.auto==='boolean') st.auto=d.auto;
-      }
-    }catch(e){}
-    st.sun=st.uni; // 强制 1:1：太阳数量永远等于宇宙数量
-  }
-  function save(){
-    try{ localStorage.setItem(KEY, JSON.stringify({uni:st.uni,sun:st.sun,ops:st.ops,last:st.last,log:st.log,auto:st.auto})); }catch(e){}
-  }
-  function fmt(){
-    var d=new Date();
-    return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);
-  }
-  function render(){
-    var u=document.getElementById('sunUniCount'), su=document.getElementById('sunUniSunCount');
-    if(u) u.textContent=st.uni;
-    if(su) su.textContent=st.sun;
-    var df=document.getElementById('sunUniDiff');
-    if(df){ df.textContent=Math.abs(st.uni-st.sun); df.style.color=(st.uni===st.sun)?'#52C41A':'#FF4D4F'; }
-    var sy=document.getElementById('sunUniSystems'); if(sy) sy.textContent=st.sun+' 个';
-    var op=document.getElementById('sunUniOps'); if(op) op.textContent=st.ops;
-    var la=document.getElementById('sunUniLast'); if(la) la.textContent=st.last||'—';
-    var bd=document.getElementById('sunUniBadge');
-    if(bd){ bd.textContent=(st.uni===st.sun)?'✓ 同步中 · 差值 0':'⚠ 差值 '+Math.abs(st.uni-st.sun); bd.style.color=(st.uni===st.sun)?'#52C41A':'#FF4D4F'; }
-    var cu=document.getElementById('cosmosUniNum'); if(cu) cu.textContent=st.uni;
-    var cs=document.getElementById('cosmosSunNum'); if(cs) cs.textContent=st.sun;
-    var tu=document.getElementById('topUniCount'); if(tu) tu.textContent=st.uni;
-    var ts=document.getElementById('topSunCount'); if(ts) ts.textContent=st.sun;
-    var ai=document.getElementById('sunUniAutoInfo');
-    if(ai) ai.textContent=(st.auto?((globalMode?'🌐 全网统一 · 服务端每 ':'运行中 · 每 ')+(AUTO_MS/1000)+' 秒 +'+AUTO_STEP+' 宇宙 +'+AUTO_STEP+' 太阳'):'已暂停 · 恢复后继续 1:1 自动扩容');
-    var ab=document.getElementById('sunUniAutoBtn'); if(ab) ab.textContent=st.auto?'⏸️ 暂停':'▶️ 恢复';
-    var lg=document.getElementById('sunUniLog');
-    if(lg) lg.innerHTML=st.log.map(function(x){return '<div style="color:#52C41A">'+x+'</div>';}).join('') || '<div style="color:#888">[☀️] 已启动：'+st.uni+' 宇宙 ↔ '+st.sun+' 太阳 · 1:1 同步</div>';
+      .catch(function(){ clearTimeout(timer); busy=false; globalMode=false; setSource(false); if(done) done(); });
   }
   window.sunUniExpand=function(n){
     n=Math.max(1, parseInt(n,10)||1);
-    st.uni+=n; st.sun+=n; st.ops++;
-    st.last=fmt();
-    st.log.unshift('[☀️ '+st.last+'] 同步扩容 +'+n+' → 宇宙 '+st.uni+' / 太阳 '+st.sun+'（差值 0）');
-    st.log=st.log.slice(0,6);
-    save(); render();
-    if(typeof toast==='function') toast('☀️ 同步扩容 +'+n+'：宇宙 '+st.uni+' · 太阳 '+st.sun);
+    st.n+=n; st.ops++; st.last=fmt(); st.nextAt=Date.now()+AUTO_MS;
+    st.log.unshift('[☀️ '+st.last+'] 同步扩容 +'+n+' → 宇宙 '+grp(st.n)+' = 太阳 '+grp(st.n)+' = 星球 '+grp(st.n)+'（差值 0）');
+    st.log=st.log.slice(0,6); save(); render();
+    if(typeof toast==='function') toast('☀️ 宇宙/太阳/星球 同步 +'+n+' → '+grp(st.n));
   };
   window.sunUniReset=function(){
-    st.uni=BASE; st.sun=BASE; st.ops=0; st.last=fmt();
-    st.log.unshift('[↺ '+st.last+'] 已复原 '+BASE+' 宇宙 / '+BASE+' 太阳 · 1:1');
-    st.log=st.log.slice(0,6);
-    save(); render();
-    if(typeof toast==='function') toast('↺ 已复原 21 宇宙 / 21 太阳');
+    st.n=BASE; st.ops=0; st.last=fmt(); st.nextAt=Date.now()+AUTO_MS;
+    st.log.unshift('[↺ '+st.last+'] 已复原 '+grp(BASE)+' 宇宙 = 太阳 = 星球（1000 亿基准）');
+    st.log=st.log.slice(0,6); save(); render();
+    if(typeof toast==='function') toast('↺ 已复原 1000 亿（宇宙 = 太阳 = 星球）');
+  };
+  window.sunUniToggleAuto=function(){
+    st.nextAt=Date.now()+AUTO_MS; save(); render();
+    if(typeof toast==='function') toast('🔒 自动扩容永久运行 · 不可暂停');
   };
   load(); save();
-  document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ render(); fetchGlobal(); },0); });
   setTimeout(function(){ render(); fetchGlobal(); }, 800);
   if(document.readyState!=='loading') setTimeout(render,0);
-  window.sunUniToggleAuto=function(){
-    st.auto=!st.auto;
-    st.nextAt=Date.now()+AUTO_MS;
-    save(); render();
-    if(typeof toast==='function') toast(st.auto?'🤖 自动同步扩容已开启':'⏸️ 自动同步扩容已暂停');
-  };
   setInterval(function(){
-    // 守护：任何时刻太阳数量都必须等于宇宙数量
-    if(st.sun!==st.uni){ st.sun=st.uni; save(); }
-    if(st.auto){
-      var left=Math.max(0, Math.ceil((st.nextAt-Date.now())/1000));
-      var cd=document.getElementById('sunUniCountdown'); if(cd) cd.textContent=st.auto?('下次 '+left+'s'):'已暂停';
-      if(Date.now()>=st.nextAt){
-        st.nextAt=Date.now()+AUTO_MS;
-        fetchGlobal(function(){
-          if(globalMode) return;
-          st.uni+=AUTO_STEP; st.sun+=AUTO_STEP; st.ops++;
-          st.last=fmt();
-          st.log.unshift('[🤖 '+st.last+'] 本地兜底扩容 +'+AUTO_STEP+' → 宇宙 '+st.uni+' / 太阳 '+st.sun+'（差值 0）');
-          st.log=st.log.slice(0,6);
-          save(); render();
-        });
-      }
-    } else {
-      var cd2=document.getElementById('sunUniCountdown'); if(cd2) cd2.textContent='已暂停';
+    var left=Math.max(0, Math.ceil((st.nextAt-Date.now())/1000));
+    setT('sunUniCountdown','下次 '+left+'s');
+    if(Date.now()>=st.nextAt){
+      st.nextAt=Date.now()+AUTO_MS;
+      fetchGlobal(function(){
+        if(globalMode) return;
+        st.n+=AUTO_STEP; st.ops++; st.last=fmt();
+        st.log.unshift('[🤖 '+st.last+'] 本地兜底 +'+AUTO_STEP+' → 宇宙/太阳/星球 = '+grp(st.n));
+        st.log=st.log.slice(0,6); save(); render();
+      });
     }
     render();
   }, 1000);
@@ -21019,7 +21019,7 @@ try{scanHistoryRender();}catch(e){}
   var KEY='ues_uni_module_redeploy';
   var UNIS=['主宇宙','平行A','平行B','时空线α','时空线β','量子时空','永恒时空','梦境时空','混沌时空','地球宇宙','火星宇宙','开普勒-442b宇宙','伊甸星宇宙','赛博坦宇宙','织女星II宇宙','新地球宇宙','北极星III宇宙','月球宇宙','超级地球宇宙','海洋星球宇宙','高山星球宇宙'];
   var MODS=[['atmosphere','大气'],['economy','经济'],['communication','通信'],['internet','互联网'],['immortality','永生'],['climate','气候'],['planet','星球'],['resource','资源'],['ecosystem','生态'],['space','太空'],['cosmos','宇宙'],['defense','防御'],['karma','人品'],['solar','太阳风暴'],['marriage','婚姻'],['education','教育'],['medical','医疗'],['ai','AI'],['spirit','精神'],['devices','设备'],['magneto','地磁']];
-  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.12.8'])[0];
+  var VERSION=(document.body.innerText.match(/v1\.\d+\.\d+/)||['v1.13.0'])[0];
   var st={auto:true,deployed:0,cycle:0,idx:0,logs:[],last:null,ver:VERSION};
   var timer=null;
   function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'{}'); if(typeof d.auto==='boolean') st.auto=d.auto; if(typeof d.cycle==='number') st.cycle=d.cycle; if(d.ver) st.ver=d.ver; }catch(e){} }
