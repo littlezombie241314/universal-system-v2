@@ -413,6 +413,21 @@ app.get('/api/disaster/state', (req, res) => {
   res.set('Cache-Control', 'no-store, max-age=0');
   res.json(disasterZeroState());
 });
+/* ================= 全域取消暂停 · 所有自动系统常驻运行 ================= */
+const RUNNING_SYSTEMS = ['薪资发放','全球债务清零','黑户信用修复','债务代存','灭绝物种自动复活','自动同步部署','设备自动更新','宇宙×模块自动重部署','企业级发放','气温自动升温','太阳宇宙星球自动+1','0自然灾害锁定'];
+function unpauseState() {
+  return {
+    ok: true,
+    paused: false,
+    systems: RUNNING_SYSTEMS.map(n => ({ name: n, running: true, paused: false })),
+    resumePolicy: 'permanent',
+    immutable: true,
+    ts: Date.now()
+  };
+}
+app.get('/api/state/unpause', (req, res) => { res.set('Cache-Control','no-store, max-age=0'); res.json(unpauseState()); });
+app.post('/api/state/unpause', (req, res) => { res.set('Cache-Control','no-store, max-age=0'); res.json(unpauseState()); });
+
 /* ================= 气温自动升温至 40°C（0 自然灾害前提） ================= */
 const TEMP_RAMP = { target: 40, step: 0.2, intervalMs: 2000, gate: '0自然灾害', hold: true };
 app.get('/api/climate/temp-ramp', (req, res) => {
