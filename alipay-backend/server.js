@@ -357,6 +357,7 @@ app.get('/api/resurrection/state', (req, res) => res.json({
 // 计数 = 1000 亿基准 + 历史 10 秒步数（结算进基准，保证数值连续）+ 切换后经过的秒数
 const SUNUNI_INTERVAL_MS = 1000;          // 现行节拍：每 1 秒 +1
 const SUNUNI_LEGACY_INTERVAL_MS = 10000;  // 历史节拍：每 10 秒 +1
+const UNIVERSE_TOTAL_FIXED = 21;   // 宇宙总数固定 21
 const SUNUNI_BASE = 100000000000;         // 宇宙 / 太阳 / 星球统一 1000 亿基准
 const PLANET_BASE = 100000000000;         // 星球基准 1000 亿，随太阳同步每步 +1
 const SUNUNI_EPOCH = Date.parse(process.env.SUNUNI_EPOCH || '2026-12-08T00:00:00+08:00');
@@ -371,9 +372,11 @@ function sunUniState() {
   return {
     success: true,
     module: 'sununi',
-    universes: n,
+    universes: UNIVERSE_TOTAL_FIXED,      // 宇宙总数固定 21（不随节拍递增）
+    universeTotal: UNIVERSE_TOTAL_FIXED,
+    universesFixed: true,
     suns: n,
-    planets: n, // 与宇宙 / 太阳 完全一致
+    planets: n, // 太阳 = 星球 完全一致
     planetBase: PLANET_BASE,
     planetsPerStep: 1,
     diff: 0,
