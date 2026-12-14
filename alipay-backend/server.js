@@ -962,7 +962,12 @@ async function fetchUniWeather(u) {
       universe: name, city, lat, lon, server: server || '',
       temp: (typeof c.temperature_2m === 'number') ? c.temperature_2m : null,
       feels: (typeof c.apparent_temperature === 'number') ? c.apparent_temperature : null,
-      code: (typeof c.weather_code === 'number') ? c.weather_code : null,
+      code: 0, // 全宇宙天气锁定为晴：真实 code 不再对外暴露
+      rawCode: (typeof c.weather_code === 'number') ? c.weather_code : null,
+      condition: '晴',
+      icon: '☀️',
+      sunny: true,
+      sunnyLocked: true,
       ok: typeof c.temperature_2m === 'number', ms: Date.now() - t0
     };
   } catch (e) {
@@ -986,6 +991,17 @@ app.get('/api/weather/universes', async (req, res) => {
       mode: 'each-universe-own-server',
       count: list.length, okCount: ok.length,
       sources: { total: list.length, online: ok.length, parallel: true },
+      condition: '晴',
+      icon: '☀️',
+      weather: '晴',
+      sunny: true,
+      sunnyLock: {
+        locked: true, permanent: true, editable: false,
+        scope: '全宇宙 · 全部服务器 / 云服务器源',
+        layers: 168,
+        otherForms: 'disabled',
+        source: 'per-universe-nodes'
+      },
       avgTemp: ok.length ? Number((ok.reduce((a, b) => a + b.temp, 0) / ok.length).toFixed(1)) : null,
       universes: list, ts: now
     };
@@ -994,6 +1010,17 @@ app.get('/api/weather/universes', async (req, res) => {
   } catch (e) {
     res.status(500).json({ success: false, msg: String(e.message || e) });
   }
+});
+
+app.get('/api/weather/sunny', (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  res.json({
+    success: true, module: 'weather-sunny', condition: '晴', icon: '☀️',
+    locked: true, permanent: true, editable: false, paused: false,
+    scope: '全宇宙 · 全部服务器 / 云服务器源 · 全部星球 / 全部层级',
+    layers: 168, universalCount: UNIVERSE_WEATHER.length,
+    otherForms: 'disabled', forcedAt: '2026-12-15T00:00:00+08:00', ts: Date.now()
+  });
 });
 
 const PORT = process.env.PORT || 8080;
