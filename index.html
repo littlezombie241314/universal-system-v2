@@ -13453,6 +13453,59 @@ function runTranslate(){
     finally { rtCache.busy = false; }
   }
 
+  // ===== 各地真实温度 + 自动升温至 40°C（供实时数据同步面板使用）=====
+  function rtUniRows(){
+    var d = window.__uesLastUni;
+    var list = (d && d.universes) || [];
+    if (!list.length) {
+      var w = rtCache.weather;
+      if (!w) return null;
+      list = [{ universe: w.city, city: w.city, temp: w.temp, feels: w.feels, ok: true, server: '' }];
+    }
+    return list;
+  }
+  function rtUniBlockHtml(weatherData){
+    var list = rtUniRows();
+    var TARGET = (window.__uesUniRampTarget || 40);
+    var h = '<div id="rtUniBlock" style="margin-bottom:6px;padding:5px;background:rgba(0,255,157,0.05);border-radius:4px;">';
+    h += '<div style="color:#00ff9d;font-size:11px;font-weight:bold;">🌍 各地真实温度 · ' + (window.__uesLastUni && window.__uesLastUni.count ? window.__uesLastUni.count : (list.length || '—')) + ' 地</div>';
+    if (!list || !list.length) {
+      h += '<div style="color:#888;font-size:10px;margin-top:2px;">正在同步各地真实温度...</div></div>';
+      return h;
+    }
+    var okN = 0, sumReal = 0, sumCur = 0, nReal = 0, nCur = 0, reached = 0;
+    var rows = list.map(function(u){
+      var real = (typeof u.temp === 'number' && isFinite(u.temp)) ? u.temp : null;
+      var rv = (window.__uesUniRampVal ? window.__uesUniRampVal(u.universe) : null);
+      var cur = (real == null) ? null : ((rv != null && isFinite(rv)) ? rv : real);
+      if (u.ok) okN++;
+      if (real != null) { sumReal += real; nReal++; }
+      if (cur != null) { sumCur += cur; nCur++; }
+      if (cur != null && cur >= TARGET - 0.05) reached++;
+      var rampTag = (cur != null && cur >= TARGET - 0.05) ? '<span style="color:#FA8C16">🔥</span>'
+                  : ((rv != null && real != null && rv > real + 0.05) ? '<span style="color:#FA8C16">🌡️</span>' : '');
+      var tReal = (real != null) ? real.toFixed(1) + '°' : '—';
+      var tCur = (cur != null) ? cur.toFixed(1) + '°' : '—';
+      return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:1px 0;border-bottom:1px dashed rgba(0,255,157,0.08)">'
+        + '<span style="color:' + (u.ok ? '#aaa' : '#FAAD14') + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:88px">' + (u.ok ? '' : '○ ') + (u.city || u.universe) + '</span>'
+        + '<span style="color:#fff;font-family:var(--mono,monospace)">' + tReal + '</span>'
+        + '<span style="color:#00ff9d;font-family:var(--mono,monospace);font-weight:bold">' + tCur + '</span>'
+        + '<span>' + rampTag + '</span>'
+        + '</div>';
+    }).join('');
+    var avgReal = nReal ? (sumReal / nReal).toFixed(1) : '—';
+    var avgCur = nCur ? (sumCur / nCur).toFixed(1) : '—';
+    h += '<div style="color:#fff;font-size:11px;margin-top:2px;">🌡️ 均温 <span style="color:#00ff9d;font-weight:bold;font-size:13px;font-family:var(--mono,monospace)">' + avgCur + '°C</span>'
+      + ' <span style="color:#888;font-size:9px">（真实 ' + avgReal + '°C）</span>'
+      + ' <span style="color:#00d4ff;font-size:9px">→' + TARGET + '°C 自动升温</span></div>'
+      + '<div style="color:#888;font-size:9px;margin:2px 0 3px">' + okN + '/' + list.length + ' 源在线 · ' + reached + ' 地已达 ' + TARGET + '°C · 每 2s +0.2°C</div>'
+      + '<div style="display:flex;justify-content:space-between;font-size:8px;color:#666;border-bottom:1px solid rgba(0,255,157,0.15);padding-bottom:1px">'
+      + '<span>地点</span><span>真实</span><span>当前</span><span>升温</span></div>'
+      + '<div id="rtUniTemps" style="max-height:118px;overflow-y:auto;font-size:10px">' + rows + '</div>';
+    h += '</div>';
+    return h;
+  }
+
   // 更新实时数据面板（渲染与网络解耦）
   async function updateRealtimePanel() {
     try {
@@ -13471,15 +13524,8 @@ function runTranslate(){
       html += '</div>';
       html += '</div>';
       
-      // 显示天气数据
-      if (weatherData) {
-        html += '<div style="margin-bottom:6px;padding:4px;background:rgba(0,255,157,0.05);border-radius:4px;">';
-        html += `<div style="color:#00ff9d;font-size:11px;">☀️ ${weatherData.city} · 晴</div>`;
-        html += `<div style="color:#fff;font-size:12px;margin-top:2px;">🌡️ 气温: <span style="color:#00ff9d;font-weight:bold;font-size:14px" class="ues-live-temp">—</span> <span style="font-size:9px;color:#00d4ff">实时 · 未锁定</span></div>`;
-        html += `<div style="color:#aaa;font-size:10px;">体感: <span style="color:#00ff9d" class="ues-live-feels">—</span> · 恒定 · 湿度 ${weatherData.humidity}%</div>`;
-        html += `<div style="color:#aaa;font-size:10px;">☀️ 晴 · 已锁定（全宇宙晴天）</div>`;
-        html += '</div>';
-      }
+      // 显示天气数据：各地真实温度 + 自动升温至 40°C
+      html += rtUniBlockHtml(weatherData);
       
       // 显示空气质量数据
       if (airQualityData) {
