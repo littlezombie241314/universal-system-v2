@@ -981,7 +981,7 @@ app.get('/api/weather/universes', async (req, res) => {
   res.set('Cache-Control', 'no-store, max-age=0');
   try {
     const now = Date.now();
-    if (req.query.refresh !== '1' && _uniWeatherCache.data && now - _uniWeatherCache.ts < 60000) {
+    if (req.query.refresh !== '1' && _uniWeatherCache.data && now - _uniWeatherCache.ts < 20000) {
       return res.json(_uniWeatherCache.data);
     }
     const list = await Promise.all(UNIVERSE_WEATHER.map(fetchUniWeather));
@@ -990,6 +990,8 @@ app.get('/api/weather/universes', async (req, res) => {
       success: true, module: 'universe-weather', source: 'per-universe-nodes',
       mode: 'each-universe-own-server',
       count: list.length, okCount: ok.length,
+      realtime: true, syncIntervalMs: 30000, cacheMs: 20000,
+      rampTarget: 40, rampStep: 0.2, rampIntervalMs: 2000,
       sources: { total: list.length, online: ok.length, parallel: true },
       condition: '晴',
       icon: '☀️',
