@@ -948,7 +948,7 @@ const UNIVERSE_WEATHER = [
 ];
 let _uniWeatherCache = { ts: 0, data: null };
 
-async function fetchUniWeather(u) {
+async function fetchUniWeatherOnce(u) {
   const [name, city, lat, lon, server] = u;
   const t0 = Date.now();
   const ctrl = new AbortController();
@@ -977,6 +977,20 @@ async function fetchUniWeather(u) {
   }
 }
 
+/* 断链复活：同一个上游（同经纬度 / 同 URL / 同供应商）原地重连，绝不切换其他源 */
+async function fetchUniWeather(u) {
+  const MAX = 3;
+  let last = null;
+  for (let attempt = 1; attempt <= MAX; attempt++) {
+    last = await fetchUniWeatherOnce(u);
+    last.reviveAttempts = attempt;
+    if (last.ok) { last.revived = attempt > 1; last.reviveStrategy = 'same-source'; break; }
+    if (attempt < MAX) await new Promise((r) => setTimeout(r, 800 * attempt));
+  }
+  if (last && !last.ok) { last.reviving = true; last.reviveStrategy = 'same-source'; last.switched = false; }
+  return last;
+}
+
 app.get('/api/weather/universes', async (req, res) => {
   res.set('Cache-Control', 'no-store, max-age=0');
   try {
@@ -993,6 +1007,16 @@ app.get('/api/weather/universes', async (req, res) => {
       realtime: true, syncIntervalMs: 30000, cacheMs: 20000,
       rampTarget: 40, rampStep: 0.2, rampIntervalMs: 2000,
       sources: { total: list.length, online: ok.length, parallel: true },
+      revive: {
+        mechanism: '同源复活重连',
+        strategy: 'same-source-in-place',
+        switched: false,
+        unchangedUrl: true,
+        maxAttempts: 3,
+        backoffMs: 800,
+        revivingCount: list.filter((x) => x.reviving).length,
+        revivedCount: list.filter((x) => x.revived).length
+      },
       condition: '晴',
       icon: '☀️',
       weather: '晴',
@@ -1009,6 +1033,26 @@ app.get('/api/weather/universes', async (req, res) => {
     };
     _uniWeatherCache = { ts: now, data };
     res.json(data);
+  } catch (e) {
+    res.status(500).json({ success: false, msg: String(e.message || e) });
+  }
+});
+
+app.get('/api/weather/revive', async (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  try {
+    const only = String(req.query.universe || '').trim();
+    const targets = only ? UNIVERSE_WEATHER.filter((u) => u[0] === only) : UNIVERSE_WEATHER;
+    const out = await Promise.all(targets.map(fetchUniWeather));
+    const ok = out.filter((x) => x.ok);
+    res.json({
+      success: true, module: 'weather-revive', mechanism: '同源复活重连',
+      strategy: 'same-source-in-place', switched: false, changedUrl: false,
+      requested: out.length, online: ok.length,
+      revived: out.filter((x) => x.revived).length,
+      stillReviving: out.filter((x) => x.reviving).length,
+      universes: out, ts: Date.now()
+    });
   } catch (e) {
     res.status(500).json({ success: false, msg: String(e.message || e) });
   }
